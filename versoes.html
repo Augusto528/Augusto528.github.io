@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico de versões do app UFES</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mut:light-dark(#5c5c58,#a3a39e);--pl:light-dark(#d8d8d4,#2e2e2c);--line:light-dark(#111,#ececea);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;font-weight:800;margin:0 0 18px;max-width:18ch}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.08;font-weight:800;margin:0 0 8px}
+h3{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+header{padding:48px 0 28px;border-bottom:3px solid var(--line)}
+.lede{font-size:18px;color:var(--mut)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.kpis b{display:block;font-size:40px;line-height:1;font-weight:800}
+.kpis span{color:var(--mut);font-size:14px}
+.tl{background:var(--pl);padding:32px 0 36px}
+.days{display:grid;gap:14px}
+.day h4{margin:0 0 10px;font-size:14px;font-weight:700;border-top:3px solid var(--line);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer}
+.chip.st{background:var(--y);color:#111;border-color:#111}
+.chip:hover,.chip:focus-visible{outline:3px solid var(--line);outline-offset:1px}
+.leg{font-size:13px;color:var(--mut);margin-top:14px}
+nav.scroll{display:flex;gap:6px;padding:14px 0;white-space:nowrap;border-bottom:1px solid var(--pl)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+nav a{padding:10px 12px;text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{text-decoration:underline}
+section{padding:44px 0;border-bottom:3px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+.ctl input{font:16px "Hanken Grotesk",sans-serif;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px}
+.ctl button{font:700 14px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.cnt{font-size:14px;color:var(--mut);margin:6px 0 18px}
+.ver{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--pl)}
+.ver .tag{font-size:34px;line-height:1;font-weight:800}
+.ver.st .tag{background:var(--y);color:#111;display:inline-block;padding:4px 8px}
+.meta{font-size:14px;color:var(--mut);margin-top:8px}
+.areas{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.areas span{font-size:13px;padding:2px 7px;background:var(--pl)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;margin-top:10px}
+.cols h5{margin:0 0 6px;font-size:14px;font-weight:700}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:6px}
+.t{font-size:14px;color:var(--mut);margin-top:10px}
+.eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
+.eng div{padding:18px 0;border-top:1px solid var(--pl)}
+.eng h3{font-size:19px;margin-bottom:6px}
+.eng code,.ver code{font-size:14px;background:var(--pl);padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--pl);vertical-align:top}
+th{border-bottom:2px solid var(--line)}
+footer{padding:28px 0 48px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.ver,.cols{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+<h1>Do cadastro de notas ao app completo em <span id="nv">29</span> versões</h1>
+<p class="lede">Histórico do app UFES (Android, Kotlin e Jetpack Compose), versão por versão: o que cada versão trouxe, as regras de cálculo por trás de cada função e como foi testada. Montado a partir dos pull requests, das releases e do código do app, e atualizado a cada versão nova.</p>
+<div class="kpis">
+<div><b id="kv">29</b><span>versões publicadas</span></div>
+<div><b id="kp">33</b><span>pull requests</span></div>
+<div><b id="kb">10</b><span>versões do banco de dados</span></div>
+<div><b id="kt">156</b><span>testes automáticos</span></div>
+<div><b id="kl">~10,8 mil</b><span>linhas de Kotlin</span></div>
+</div>
+</div></header>
+
+<div class="tl"><div class="w">
+<div class="days" id="days"></div>
+<p class="leg">Horário de Brasília. Amarelo: versões estáveis. Toque numa versão para ir ao detalhe.</p>
+</div></div>
+
+<div class="w"><nav class="scroll" aria-label="Seções">
+<a href="#versoes">Versões</a><a href="#logicas">Lógicas centrais</a><a href="#banco">Banco de dados</a><a href="#arquitetura">Arquitetura</a>
+</nav></div>
+
+<section id="versoes"><div class="w">
+<h2>Cada versão, uma por uma</h2>
+<p>Filtre por área ou busque por palavra (por exemplo “Drive”, “CR”, “PDF”).</p>
+<div class="ctl" id="ctl"><input id="q" type="search" placeholder="Buscar nas versões" aria-label="Buscar nas versões"></div>
+<p class="cnt" id="cnt" aria-live="polite"></p>
+<div id="lista"></div>
+</div></section>
+
+<section id="logicas"><div class="w">
+<h2>As lógicas que sustentam o app</h2>
+<p>As regras ficam no pacote <code>dominio</code>, em Kotlin puro e com números decimais exatos (BigDecimal), sem depender do Android. Por isso cada uma tem teste próprio.</p>
+<div class="eng" id="eng"></div>
+</div></section>
+
+<section id="banco"><div class="w">
+<h2>Banco de dados: versões sem apagar dados</h2>
+<p>Banco local Room (SQLite). Cada mudança de estrutura tem migração automática e testada, e o esquema de cada versão fica salvo no repositório.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Versão do banco</th><th>App</th><th>O que entrou</th></tr></thead><tbody id="db"></tbody></table></div>
+</div></section>
+
+<section id="arquitetura"><div class="w">
+<h2>Como o app é montado</h2>
+<div class="cols">
+<div><h5>Camadas</h5><ul>
+<li><b>dominio</b>: regras puras (notas, CR, frequência, chances, formatura, agenda de estudo, leitores de PDF e e-mail, decisão de sincronização).</li>
+<li><b>data</b>: banco Room, importadores, backup, Drive, Gmail, Agenda, lembretes (WorkManager).</li>
+<li><b>ui</b>: telas em Jetpack Compose e Material 3, widget em RemoteViews.</li>
+</ul></div>
+<div><h5>Plataforma e entrega</h5><ul>
+<li>Android 8 (minSdk 26) até Android 16 (targetSdk 36). Celular com barra inferior; tablet com trilho lateral e duas colunas.</li>
+<li>PDFs lidos no aparelho (PdfBox-Android), sem enviar nada para servidor.</li>
+<li>CI no GitHub Actions: testes e APK a cada push. Uma branch <code>publicar/vX</code> gera o APK assinado e a release.</li>
+<li>Desde a 1.0.1, o APK é espelhado no repositório público do site, de onde o app se atualiza.</li>
+</ul></div>
+</div>
+</div></section>
+
+<footer><div class="w">Fonte: pull requests, releases e código do app UFES. Atualizado em <span id="upd"></span>. <a href="index.html">Página inicial</a> · <a href="privacidade.html">Privacidade</a>. App não oficial, sem vínculo com a Universidade Federal do Espírito Santo.</div></footer>
+
+<script>
+fetch("versoes.json",{cache:"no-store"}).then(r=>r.json()).then(J=>{
+const V=J.versoes,DB=J.banco;
+
+const E=[
+["Motor de notas","Média parcial só com o corrigido; garantido, máximo e necessária no que falta; final pelo Regimento ((média + final) / 2, aprova com 5; média 7 dispensa); substitutiva; categorias com soma, média ou ponderada e descarte da menor; pontos extras em três destinos; limites. Nota necessária exata ou por busca numérica arredondada para cima.","MotorNotas.kt"],
+["Coeficiente de rendimento","Σ(nota × créditos) / Σ créditos, com as duas tentativas de uma matéria refeita. Exibido com duas casas sem arredondar. Projeção ao vivo com as parciais e meta de CR para os próximos créditos.","MotorCR.kt"],
+["Frequência","Aulas geradas pelos horários; aula sem marcação é presença; falta vale as horas do horário; limite de 25% da CH; alerta configurável de 60 a 90% do limite; feriados removem só aulas sem registro.","MotorFrequencia.kt"],
+["Chance de passar","Pela nota que falta: menos de 3 quase garantido, menos de 5 alta, 5 ou mais baixa. Na final, conta a nota necessária nela. As prováveis podem liberar matérias no planejamento.","Chances.kt"],
+["Formatura prevista","Simulação semestre a semestre pelo PPC 2022: pré-requisitos, co-requisitos, 240 h de optativas e limite de horas ajustável.","PlanoFormatura.kt"],
+["Agenda de estudo","Horas por avaliação conforme tipo e dificuldade, distribuídas na janela antes da data, no dia mais livre, com limite diário. O que não cabe é avisado.","AgendaEstudo.kt"],
+["Sincronização","Decisão pura entre nada, enviar, baixar ou conflito, comparando a identidade da cópia (arquivo + md5) com a última vista e se houve mudança local (SHA-256). Conflito: vale a mais recente; a outra fica guardada.","DecisaoSync.kt"],
+["Leitores de documentos","Horário Individual, Plano de Ensino, Histórico Acadêmico e Relatório de Oferta em PDF, além de e-mails de nota. Tudo lido no aparelho. Quando não entendem, mostram o trecho em vez de inventar.","Leitor*.kt"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=v=>v.v.replace(/[^a-z0-9]/gi,'-');
+const short=v=>v.v.replace('v0.1.0-','');
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DAYS=[...new Set(V.map(v=>v.d.slice(0,5)))];
+const $=i=>document.getElementById(i);
+$('nv').textContent=$('kv').textContent=V.length;$('kp').textContent=J.prs;$('kb').textContent=DB.length;$('kt').textContent=J.testes;$('kl').textContent=J.linhas;$('upd').textContent=J.atualizado;
+$('days').style.gridTemplateColumns=DAYS.map(k=>`minmax(0,${Math.max(1,Math.sqrt(V.filter(v=>v.d.startsWith(k)).length))}fr)`).join(' ');
+document.getElementById('days').innerHTML=DAYS.map(k=>{const vs=V.filter(v=>v.d.startsWith(k));const n=`${+k.slice(0,2)} de ${MES[+k.slice(3,5)-1]}`;return `<div class="day"><h4>${n} · ${vs.length} ${vs.length>1?'versões':'versão'}</h4><div class="chips">${vs.map(v=>`<a class="chip${v.st?' st':''}" href="#${id(v)}" title="${esc(v.t)}">${esc(short(v))}</a>`).join('')}</div></div>`}).join('');
+const AREAS=[...new Set(V.flatMap(v=>v.a))];
+let area=null;
+const ctl=document.getElementById('ctl');
+ctl.insertAdjacentHTML('beforeend',['Todas',...AREAS].map(a=>`<button type="button" data-a="${esc(a)}" aria-pressed="${a==='Todas'}">${esc(a)}</button>`).join(''));
+const lista=document.getElementById('lista'),q=document.getElementById('q'),cnt=document.getElementById('cnt');
+lista.innerHTML=V.map(v=>`<article class="ver${v.st?' st':''}" id="${id(v)}">
+<div><span class="tag">${esc(short(v))}</span><div class="meta">${esc(v.d)}${v.pr?` · PR ${esc(v.pr)}`:''}${v.db?` · banco v${v.db}`:''}</div><div class="areas">${v.a.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>
+<div><h3>${esc(v.t)}</h3><div class="cols">
+<div><h5>Funcionalidades</h5><ul>${v.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+${v.l.length?`<div><h5>Lógica e regras</h5><ul>${v.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+</div>${v.x?`<p class="t">Testes: ${esc(v.x)}</p>`:''}</div></article>`).join('');
+const arts=[...lista.children];
+const run=()=>{const s=q.value.trim().toLowerCase();let n=0;arts.forEach((el,i)=>{const v=V[i];const ok=(!area||v.a.includes(area))&&(!s||el.textContent.toLowerCase().includes(s));el.hidden=!ok;n+=ok});cnt.textContent=`${n} de ${V.length} versões`};
+ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a==='Todas'?null:b.dataset.a;ctl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});
+q.addEventListener('input',run);
+document.getElementById('days').addEventListener('click',()=>{area=null;q.value='';ctl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a==='Todas'));run()});
+run();
+document.getElementById('eng').innerHTML=E.map(([t,d,f])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p><code>${esc(f)}</code></div>`).join('');
+document.getElementById('db').innerHTML=DB.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+}).catch(()=>{document.getElementById('cnt').textContent='Não foi possível carregar as versões.'});
+</script>
+</body>
+</html>
