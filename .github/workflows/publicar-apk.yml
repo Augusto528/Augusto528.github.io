@@ -2,7 +2,7 @@ name: Publicar APK do app
 
 # O código do app UFES é privado; só o APK de cada versão estável vem para cá, onde o app
 # procura atualizações (releases/latest). Basta enviar apk/ufes-vX.Y.Z.apk e apk/NOTAS.md:
-# este workflow cria a release e tira o APK da pasta.
+# este workflow cria a release, garante a versão em versoes.json e tira o APK da pasta.
 on:
   push:
     branches: [main]
@@ -24,6 +24,23 @@ jobs:
             V=$(basename "$f" .apk); V=${V#ufes-}
             gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$f" --title "UFES ${V#v}" --notes-file apk/NOTAS.md --latest
           done
+      - name: Garantir a versão no histórico (versoes.html)
+        # Se a versão ainda não tem ficha detalhada em versoes.json, entra uma básica com as notas.
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, datetime
+          d = json.load(open("versoes.json"))
+          notas = [l[2:].strip() for l in open("apk/NOTAS.md") if l.startswith("- ")]
+          agora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+          for f in glob.glob("apk/*.apk"):
+              v = os.path.basename(f)[5:-4]
+              if any(x["v"] == v for x in d["versoes"]): continue
+              d["versoes"].append({"v": v, "d": agora.strftime("%d/%m %H:%M"), "st": 0 if "beta" in v else 1, "pr": "",
+                  "t": "Versão " + v.lstrip("v"), "a": ["Base"], "f": notas or ["Veja as notas da release."], "l": [], "x": ""})
+              d["atualizado"] = agora.strftime("%d/%m/%Y")
+          json.dump(d, open("versoes.json", "w"), ensure_ascii=False, indent=0)
+          PY
+          git add versoes.json
       - name: Tirar o APK da pasta
         run: |
           git rm -q apk/*.apk
