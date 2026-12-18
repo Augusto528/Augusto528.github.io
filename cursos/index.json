@@ -150,6 +150,9 @@
   {"id": "matematica-licenciatura", "curso": "Matemática – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2019", "arquivo": "matematica-licenciatura-2019.json", "desde": 2019}
   ]},
+  {"id": "musica-bacharelado", "curso": "Música – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2010", "arquivo": "musica-bacharelado-2010.json", "desde": 2010}
+  ]},
   {"id": "musica-licenciatura", "curso": "Música – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2008", "arquivo": "musica-licenciatura-2008.json", "desde": 2008}
   ]},
