@@ -1,0 +1,43 @@
+{
+ "formato": 1,
+ "id": "artes-plasticas-2018",
+ "curso": "Artes Plásticas",
+ "campus": "Goiabeiras (Vitória)",
+ "ppc": "2018",
+ "fonte": "https://car.ufes.br/sites/car.ufes.br/files/field/anexo/ppc_artes_plasticas_2018.pdf",
+ "revisor": "",
+ "conferidoEm": "",
+ "horas": {
+  "optativas": 600,
+  "complementares": 200
+ },
+ "semestres": {
+  "minimo": 8,
+  "maximo": 12
+ },
+ "linhas": {},
+ "disciplinas": [
+  {"codigo": "DAV13859", "nome": "Bidimensional", "creditos": 2, "ch": 60, "periodo": 1, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13856", "nome": "Cor", "creditos": 2, "ch": 60, "periodo": 1, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13858", "nome": "Desenho de Observação", "creditos": 2, "ch": 60, "periodo": 1, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13857", "nome": "Modernismo e Vanguardas", "creditos": 4, "ch": 60, "periodo": 1, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13860", "nome": "Arte Contemporânea", "creditos": 4, "ch": 60, "periodo": 2, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13867", "nome": "Espacialidades", "creditos": 2, "ch": 60, "periodo": 2, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13866", "nome": "Fotografia e Práticas Artísticas I", "creditos": 2, "ch": 60, "periodo": 2, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13869", "nome": "Materiais e Técnicas Artísticas", "creditos": 2, "ch": 60, "periodo": 2, "optativa": false, "linhas": [], "pre": ["Cor"], "co": []},
+  {"codigo": "DAV13893", "nome": "Práticas Artísticas e Sistema da Arte", "creditos": 2, "ch": 60, "periodo": 2, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13864", "nome": "Arte Antiga e Medieval", "creditos": 4, "ch": 60, "periodo": 3, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13882", "nome": "Arte e Tecnologia", "creditos": 2, "ch": 60, "periodo": 3, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13863", "nome": "Desenho e Paisagem", "creditos": 2, "ch": 60, "periodo": 3, "optativa": false, "linhas": [], "pre": ["Desenho de Observação"], "co": []},
+  {"codigo": "DAV13871", "nome": "Introdução à Pintura", "creditos": 2, "ch": 60, "periodo": 3, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13870", "nome": "Vídeo e Arte Contemporânea I", "creditos": 2, "ch": 60, "periodo": 3, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13868", "nome": "Arte do Renascimento e Barroco", "creditos": 4, "ch": 60, "periodo": 4, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13885", "nome": "Desenho e Figura Humana", "creditos": 2, "ch": 60, "periodo": 4, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13874", "nome": "Gravura", "creditos": 2, "ch": 60, "periodo": 4, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13873", "nome": "Multimeios", "creditos": 2, "ch": 60, "periodo": 4, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13872", "nome": "Arte Moderna", "creditos": 4, "ch": 60, "periodo": 5, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DAV13876", "nome": "Arte no Brasil", "creditos": 4, "ch": 60, "periodo": 6, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "DTA13875", "nome": "Filosofia da Arte", "creditos": 4, "ch": 60, "periodo": 6, "optativa": false, "linhas": [], "pre": [], "co": []}
+ ],
+ "complementares": []
+}

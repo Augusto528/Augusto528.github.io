@@ -1,8 +1,187 @@
 {
  "formato": 1,
  "cursos": [
+  {"id": "administracao-diurno", "curso": "Administração (diurno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2007", "arquivo": "administracao-diurno-2007.json", "desde": 2007}
+  ]},
+  {"id": "administracao-noturno", "curso": "Administração (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2010", "arquivo": "administracao-noturno-2010.json", "desde": 2010}
+  ]},
+  {"id": "arquitetura-e-urbanismo", "curso": "Arquitetura e Urbanismo", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2016", "arquivo": "arquitetura-e-urbanismo-2016.json", "desde": 2016}
+  ]},
+  {"id": "arquivologia", "curso": "Arquivologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2017", "arquivo": "arquivologia-2017.json", "desde": 2017}
+  ]},
+  {"id": "artes-plasticas", "curso": "Artes Plásticas", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "artes-plasticas-2018.json", "desde": 2018}
+  ]},
+  {"id": "artes-visuais-licenciatura-integral", "curso": "Artes Visuais – Licenciatura (integral)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "artes-visuais-licenciatura-integral-2019.json", "desde": 2019}
+  ]},
+  {"id": "artes-visuais-licenciatura-noturno", "curso": "Artes Visuais – Licenciatura (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "artes-visuais-licenciatura-noturno-2019.json", "desde": 2019}
+  ]},
+  {"id": "biblioteconomia", "curso": "Biblioteconomia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2016", "arquivo": "biblioteconomia-2016.json", "desde": 2016}
+  ]},
+  {"id": "cinema-e-audiovisual", "curso": "Cinema e Audiovisual", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2014", "arquivo": "cinema-e-audiovisual-2014.json", "desde": 2014}
+  ]},
+  {"id": "ciencia-da-computacao", "curso": "Ciência da Computação", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2022", "arquivo": "ciencia-da-computacao-2022.json", "desde": 2022}
+  ]},
+  {"id": "ciencias-biologicas-bacharelado", "curso": "Ciências Biológicas – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "ciencias-biologicas-bacharelado-2019.json", "desde": 2019}
+  ]},
+  {"id": "ciencias-biologicas-licenciatura", "curso": "Ciências Biológicas – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "ciencias-biologicas-licenciatura-2021.json", "desde": 2021}
+  ]},
+  {"id": "ciencias-contabeis-noturno", "curso": "Ciências Contábeis (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2007", "arquivo": "ciencias-contabeis-noturno-2007.json", "desde": 2007}
+  ]},
+  {"id": "ciencias-contabeis-vespertino", "curso": "Ciências Contábeis (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2011", "arquivo": "ciencias-contabeis-vespertino-2011.json", "desde": 2011}
+  ]},
+  {"id": "ciencias-economicas", "curso": "Ciências Econômicas", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2025", "arquivo": "ciencias-economicas-2025.json", "desde": 2025}
+  ]},
+  {"id": "ciencias-sociais-bacharelado-noturno", "curso": "Ciências Sociais – Bacharelado (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "ciencias-sociais-bacharelado-noturno-2021.json", "desde": 2021}
+  ]},
+  {"id": "ciencias-sociais-bacharelado-vespertino", "curso": "Ciências Sociais – Bacharelado (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "ciencias-sociais-bacharelado-vespertino-2021.json", "desde": 2021}
+  ]},
+  {"id": "ciencias-sociais-licenciatura-noturno", "curso": "Ciências Sociais – Licenciatura (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "ciencias-sociais-licenciatura-noturno-2021.json", "desde": 2021}
+  ]},
+  {"id": "ciencias-sociais-licenciatura-vespertino", "curso": "Ciências Sociais – Licenciatura (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "ciencias-sociais-licenciatura-vespertino-2021.json", "desde": 2021}
+  ]},
+  {"id": "design", "curso": "Design", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2020", "arquivo": "design-2020.json", "desde": 2020}
+  ]},
+  {"id": "direito", "curso": "Direito", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2009", "arquivo": "direito-2009.json", "desde": 2009}
+  ]},
+  {"id": "educacao-fisica-bacharelado", "curso": "Educação Física – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2016", "arquivo": "educacao-fisica-bacharelado-2016.json", "desde": 2016}
+  ]},
+  {"id": "educacao-fisica-licenciatura", "curso": "Educação Física – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2014", "arquivo": "educacao-fisica-licenciatura-2014.json", "desde": 2014}
+  ]},
+  {"id": "educacao-do-campo-ciencias-humanas-e-sociais", "curso": "Educação do Campo – Ciências Humanas e Sociais", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "educacao-do-campo-ciencias-humanas-e-sociais-2019.json", "desde": 2019}
+  ]},
+  {"id": "educacao-do-campo-linguagens", "curso": "Educação do Campo – Linguagens", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "educacao-do-campo-linguagens-2019.json", "desde": 2019}
+  ]},
+  {"id": "engenharia-ambiental", "curso": "Engenharia Ambiental", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2026", "arquivo": "engenharia-ambiental-2026.json", "desde": 2026}
+  ]},
+  {"id": "engenharia-civil", "curso": "Engenharia Civil", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2023", "arquivo": "engenharia-civil-2023.json", "desde": 2023}
+  ]},
   {"id": "engenharia-eletrica", "curso": "Engenharia Elétrica", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2022", "arquivo": "engenharia-eletrica-2022.json", "desde": 2022}
+  ]},
+  {"id": "engenharia-mecanica", "curso": "Engenharia Mecânica", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2024", "arquivo": "engenharia-mecanica-2024.json", "desde": 2024}
+  ]},
+  {"id": "engenharia-de-computacao", "curso": "Engenharia de Computação", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2022", "arquivo": "engenharia-de-computacao-2022.json", "desde": 2022}
+  ]},
+  {"id": "engenharia-de-producao-noturno", "curso": "Engenharia de Produção (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2024", "arquivo": "engenharia-de-producao-noturno-2024.json", "desde": 2024}
+  ]},
+  {"id": "engenharia-de-producao-vespertino", "curso": "Engenharia de Produção (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2024", "arquivo": "engenharia-de-producao-vespertino-2024.json", "desde": 2024}
+  ]},
+  {"id": "estatistica", "curso": "Estatística", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "estatistica-2019.json", "desde": 2019},
+   {"ppc": "2026", "arquivo": "estatistica-2026.json", "desde": 2026}
+  ]},
+  {"id": "filosofia-bacharelado", "curso": "Filosofia – Bacharelado (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2006", "arquivo": "filosofia-bacharelado-2006.json", "desde": 2006}
+  ]},
+  {"id": "filosofia-licenciatura", "curso": "Filosofia – Licenciatura (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2006", "arquivo": "filosofia-licenciatura-2006.json", "desde": 2006}
+  ]},
+  {"id": "fisica-bacharelado", "curso": "Física – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "fisica-bacharelado-2018.json", "desde": 2018}
+  ]},
+  {"id": "fisica-licenciatura", "curso": "Física – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "fisica-licenciatura-2018.json", "desde": 2018}
+  ]},
+  {"id": "gemologia", "curso": "Gemologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "gemologia-2018.json", "desde": 2018}
+  ]},
+  {"id": "geografia-bacharelado-matutino", "curso": "Geografia – Bacharelado (matutino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "geografia-bacharelado-matutino-2019.json", "desde": 2019}
+  ]},
+  {"id": "geografia-bacharelado-noturno", "curso": "Geografia – Bacharelado (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "geografia-bacharelado-noturno-2019.json", "desde": 2019}
+  ]},
+  {"id": "geografia-licenciatura-matutino", "curso": "Geografia – Licenciatura (matutino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "geografia-licenciatura-matutino-2019.json", "desde": 2019}
+  ]},
+  {"id": "geografia-licenciatura-noturno", "curso": "Geografia – Licenciatura (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "geografia-licenciatura-noturno-2019.json", "desde": 2019}
+  ]},
+  {"id": "historia-licenciatura-vespertino", "curso": "História – Licenciatura (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "historia-licenciatura-vespertino-2018.json", "desde": 2018}
+  ]},
+  {"id": "jornalismo", "curso": "Jornalismo", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2004", "arquivo": "jornalismo-2004.json", "desde": 2004},
+   {"ppc": "2023", "arquivo": "jornalismo-2023.json", "desde": 2023}
+  ]},
+  {"id": "letras-ingles", "curso": "Letras – Inglês", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "letras-ingles-2019.json", "desde": 2019}
+  ]},
+  {"id": "letras-libras", "curso": "Letras – Libras (bacharelado em tradução e interpretação)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2014", "arquivo": "letras-libras-2014.json", "desde": 2014}
+  ]},
+  {"id": "licenciatura-intercultural-indigena", "curso": "Licenciatura Intercultural Indígena", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2025", "arquivo": "licenciatura-intercultural-indigena-2025.json", "desde": 2025}
+  ]},
+  {"id": "matematica-bacharelado", "curso": "Matemática – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2006", "arquivo": "matematica-bacharelado-2006.json", "desde": 2006}
+  ]},
+  {"id": "matematica-licenciatura", "curso": "Matemática – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2019", "arquivo": "matematica-licenciatura-2019.json", "desde": 2019}
+  ]},
+  {"id": "musica-bacharelado", "curso": "Música – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2010", "arquivo": "musica-bacharelado-2010.json", "desde": 2010}
+  ]},
+  {"id": "musica-licenciatura", "curso": "Música – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2008", "arquivo": "musica-licenciatura-2008.json", "desde": 2008}
+  ]},
+  {"id": "oceanografia", "curso": "Oceanografia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2026", "arquivo": "oceanografia-2026.json", "desde": 2026}
+  ]},
+  {"id": "pedagogia-matutino", "curso": "Pedagogia (matutino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "pedagogia-matutino-2018.json", "desde": 2018}
+  ]},
+  {"id": "pedagogia-noturno", "curso": "Pedagogia (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "pedagogia-noturno-2018.json", "desde": 2018}
+  ]},
+  {"id": "pedagogia-intercultural-indigena", "curso": "Pedagogia Intercultural Indígena", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2024", "arquivo": "pedagogia-intercultural-indigena-2024.json", "desde": 2024}
+  ]},
+  {"id": "psicologia", "curso": "Psicologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "psicologia-2021.json", "desde": 2021}
+  ]},
+  {"id": "publicidade-e-propaganda", "curso": "Publicidade e Propaganda", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2004", "arquivo": "publicidade-e-propaganda-2004.json", "desde": 2004}
+  ]},
+  {"id": "quimica-bacharelado", "curso": "Química – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2007", "arquivo": "quimica-bacharelado-2007.json", "desde": 2007}
+  ]},
+  {"id": "quimica-licenciatura", "curso": "Química – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "quimica-licenciatura-2018.json", "desde": 2018}
+  ]},
+  {"id": "servico-social", "curso": "Serviço Social", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2002", "arquivo": "servico-social-2002.json", "desde": 2002}
   ]}
  ]
 }
