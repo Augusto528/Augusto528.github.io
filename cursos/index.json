@@ -25,6 +25,9 @@
   {"id": "biblioteconomia", "curso": "Biblioteconomia", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2016", "arquivo": "biblioteconomia-2016.json", "desde": 2016}
   ]},
+  {"id": "cinema-e-audiovisual", "curso": "Cinema e Audiovisual", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2014", "arquivo": "cinema-e-audiovisual-2014.json", "desde": 2014}
+  ]},
   {"id": "ciencia-da-computacao", "curso": "Ciência da Computação", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2022", "arquivo": "ciencia-da-computacao-2022.json", "desde": 2022}
   ]},
