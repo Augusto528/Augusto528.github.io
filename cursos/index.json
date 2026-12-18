@@ -58,6 +58,9 @@
   {"id": "design", "curso": "Design", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2020", "arquivo": "design-2020.json", "desde": 2020}
   ]},
+  {"id": "direito", "curso": "Direito", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2009", "arquivo": "direito-2009.json", "desde": 2009}
+  ]},
   {"id": "educacao-fisica-bacharelado", "curso": "Educação Física – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2016", "arquivo": "educacao-fisica-bacharelado-2016.json", "desde": 2016}
   ]},
@@ -154,6 +157,9 @@
   ]},
   {"id": "pedagogia-intercultural-indigena", "curso": "Pedagogia Intercultural Indígena", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2024", "arquivo": "pedagogia-intercultural-indigena-2024.json", "desde": 2024}
+  ]},
+  {"id": "psicologia", "curso": "Psicologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2021", "arquivo": "psicologia-2021.json", "desde": 2021}
   ]},
   {"id": "quimica-bacharelado", "curso": "Química – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2007", "arquivo": "quimica-bacharelado-2007.json", "desde": 2007}
