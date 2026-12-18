@@ -132,6 +132,7 @@
    {"ppc": "2018", "arquivo": "historia-licenciatura-vespertino-2018.json", "desde": 2018}
   ]},
   {"id": "jornalismo", "curso": "Jornalismo", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2004", "arquivo": "jornalismo-2004.json", "desde": 2004},
    {"ppc": "2023", "arquivo": "jornalismo-2023.json", "desde": 2023}
   ]},
   {"id": "letras-ingles", "curso": "Letras – Inglês", "campus": "Goiabeiras (Vitória)", "ppcs": [
@@ -163,6 +164,9 @@
   ]},
   {"id": "psicologia", "curso": "Psicologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2021", "arquivo": "psicologia-2021.json", "desde": 2021}
+  ]},
+  {"id": "publicidade-e-propaganda", "curso": "Publicidade e Propaganda", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2004", "arquivo": "publicidade-e-propaganda-2004.json", "desde": 2004}
   ]},
   {"id": "quimica-bacharelado", "curso": "Química – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2007", "arquivo": "quimica-bacharelado-2007.json", "desde": 2007}
