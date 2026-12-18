@@ -1,0 +1,15 @@
+name: Validar cursos
+
+on:
+  pull_request:
+    paths: ["cursos/**", "scripts/validar_cursos.py"]
+  push:
+    branches: [main]
+    paths: ["cursos/**"]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validar_cursos.py

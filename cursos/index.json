@@ -1,0 +1,8 @@
+{
+ "formato": 1,
+ "cursos": [
+  {"id": "engenharia-eletrica", "curso": "Engenharia Elétrica", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2022", "arquivo": "engenharia-eletrica-2022.json", "desde": 2022}
+  ]}
+ ]
+}

@@ -1,0 +1,33 @@
+name: Algo errado no curso
+description: Corrigir uma disciplina, pré-requisito ou regra do curso no app UFES
+labels: ["correção"]
+body:
+  - type: input
+    id: curso
+    attributes:
+      label: Curso e PPC
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Onde está o erro
+      description: Disciplina ou regra (o app já preenche)
+    validations:
+      required: true
+  - type: textarea
+    id: correcao
+    attributes:
+      label: O que está errado e qual é o certo
+      description: "Ex.: o pré-requisito de Cálculo III é Cálculo II, não Cálculo I."
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Onde você conferiu
+      description: Página do PPC, site do colegiado, portal do aluno… (ajuda o revisor)
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
