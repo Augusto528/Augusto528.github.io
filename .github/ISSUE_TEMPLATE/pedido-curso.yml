@@ -1,0 +1,29 @@
+name: Pedir meu curso
+description: Seu curso ainda não aparece no app UFES
+labels: ["curso novo"]
+body:
+  - type: input
+    id: curso
+    attributes:
+      label: Curso e campus
+    validations:
+      required: true
+  - type: input
+    id: ano
+    attributes:
+      label: Ano de entrada
+  - type: input
+    id: ppc
+    attributes:
+      label: Link do PPC (se souber)
+      description: Normalmente no site do colegiado do curso ou em graduacao.ufes.br
+  - type: checkboxes
+    id: revisor
+    attributes:
+      label: Ajuda
+      options:
+        - label: Posso ser revisor do meu curso (conferir as correções que os colegas mandarem)
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
