@@ -37,6 +37,9 @@
   {"id": "ciencias-contabeis-noturno", "curso": "Ciências Contábeis (noturno)", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2007", "arquivo": "ciencias-contabeis-noturno-2007.json", "desde": 2007}
   ]},
+  {"id": "ciencias-contabeis-vespertino", "curso": "Ciências Contábeis (vespertino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2011", "arquivo": "ciencias-contabeis-vespertino-2011.json", "desde": 2011}
+  ]},
   {"id": "ciencias-economicas", "curso": "Ciências Econômicas", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2025", "arquivo": "ciencias-economicas-2025.json", "desde": 2025}
   ]},
@@ -54,6 +57,9 @@
   ]},
   {"id": "design", "curso": "Design", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2020", "arquivo": "design-2020.json", "desde": 2020}
+  ]},
+  {"id": "educacao-fisica-bacharelado", "curso": "Educação Física – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2016", "arquivo": "educacao-fisica-bacharelado-2016.json", "desde": 2016}
   ]},
   {"id": "educacao-fisica-licenciatura", "curso": "Educação Física – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2014", "arquivo": "educacao-fisica-licenciatura-2014.json", "desde": 2014}
@@ -101,6 +107,9 @@
   {"id": "fisica-licenciatura", "curso": "Física – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2018", "arquivo": "fisica-licenciatura-2018.json", "desde": 2018}
   ]},
+  {"id": "gemologia", "curso": "Gemologia", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2018", "arquivo": "gemologia-2018.json", "desde": 2018}
+  ]},
   {"id": "geografia-bacharelado-matutino", "curso": "Geografia – Bacharelado (matutino)", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2019", "arquivo": "geografia-bacharelado-matutino-2019.json", "desde": 2019}
   ]},
@@ -125,8 +134,14 @@
   {"id": "licenciatura-intercultural-indigena", "curso": "Licenciatura Intercultural Indígena", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2025", "arquivo": "licenciatura-intercultural-indigena-2025.json", "desde": 2025}
   ]},
+  {"id": "matematica-bacharelado", "curso": "Matemática – Bacharelado", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2006", "arquivo": "matematica-bacharelado-2006.json", "desde": 2006}
+  ]},
   {"id": "matematica-licenciatura", "curso": "Matemática – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2019", "arquivo": "matematica-licenciatura-2019.json", "desde": 2019}
+  ]},
+  {"id": "musica-licenciatura", "curso": "Música – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2008", "arquivo": "musica-licenciatura-2008.json", "desde": 2008}
   ]},
   {"id": "oceanografia", "curso": "Oceanografia", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2026", "arquivo": "oceanografia-2026.json", "desde": 2026}
