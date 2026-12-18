@@ -63,7 +63,7 @@
   {"codigo": "C0000-13546", "nome": "Direito do Consumidor", "creditos": 4, "ch": 60, "periodo": 9, "optativa": false, "linhas": [], "pre": ["Direito das Sucessões"], "co": []},
   {"codigo": "C0000-13548", "nome": "Estágio Supervisionado II", "creditos": 4, "ch": 105, "periodo": 9, "optativa": false, "linhas": [], "pre": ["Direito Processual Civil VI"], "co": []},
   {"codigo": "C0000-13547", "nome": "Prática Trabalhista", "creditos": 3, "ch": 60, "periodo": 9, "optativa": false, "linhas": [], "pre": ["Direito Processual do Trabalho", "Prática Cível"], "co": []},
-  {"codigo": "C0000-13549", "nome": "Trabalho de Conclusão de Curso (TCC) I", "creditos": 3, "ch": 60, "periodo": 9, "optativa": false, "linhas": [], "pre": [], "co": []},
+  {"codigo": "C0000-13549", "nome": "Trabalho de Conclusão de Curso (TCC) I", "creditos": 3, "ch": 60, "periodo": 9, "optativa": false, "linhas": [], "pre": ["Direito Processual Civil VI", "Direito das Sucessões"], "co": []},
   {"codigo": "C0000-13544", "nome": "Ética no Direito", "creditos": 4, "ch": 60, "periodo": 9, "optativa": false, "linhas": [], "pre": ["Direito Processual Civil VI"], "co": []},
   {"codigo": "C0000-13556", "nome": "Direito Ambiental", "creditos": 4, "ch": 60, "periodo": 10, "optativa": false, "linhas": [], "pre": ["Direito do Consumidor"], "co": []},
   {"codigo": "C0000-13554", "nome": "Direito Tributário II", "creditos": 4, "ch": 60, "periodo": 10, "optativa": false, "linhas": [], "pre": ["Direito Tributário I"], "co": []},

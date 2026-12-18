@@ -166,6 +166,9 @@
   ]},
   {"id": "quimica-licenciatura", "curso": "Química – Licenciatura", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2018", "arquivo": "quimica-licenciatura-2018.json", "desde": 2018}
+  ]},
+  {"id": "servico-social", "curso": "Serviço Social", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2002", "arquivo": "servico-social-2002.json", "desde": 2002}
   ]}
  ]
 }
