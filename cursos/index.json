@@ -138,6 +138,9 @@
   {"id": "letras-ingles", "curso": "Letras – Inglês", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2019", "arquivo": "letras-ingles-2019.json", "desde": 2019}
   ]},
+  {"id": "letras-libras", "curso": "Letras – Libras (bacharelado em tradução e interpretação)", "campus": "Goiabeiras (Vitória)", "ppcs": [
+   {"ppc": "2014", "arquivo": "letras-libras-2014.json", "desde": 2014}
+  ]},
   {"id": "licenciatura-intercultural-indigena", "curso": "Licenciatura Intercultural Indígena", "campus": "Goiabeiras (Vitória)", "ppcs": [
    {"ppc": "2025", "arquivo": "licenciatura-intercultural-indigena-2025.json", "desde": 2025}
   ]},
