@@ -1,8 +1,8 @@
 {
 "atualizado": "18/12/2026",
-"prs": 34,
-"testes": 162,
-"linhas": "~11,0 mil",
+"prs": 35,
+"testes": 166,
+"linhas": "~11,6 mil",
 "banco": [
 [
 "1",
@@ -681,6 +681,34 @@
 "Releases antigas passam a ser apagadas a cada versão nova; o histórico fica nesta página."
 ],
 "x": "TemasDasAulasTest (6 testes)."
+},
+{
+"v": "v1.1.0",
+"d": "18/12 02:50",
+"st": 1,
+"pr": "35",
+"t": "Boas-vindas, outros cursos, \"Algo errado aqui?\" e base da versão para Windows",
+"a": [
+"Início",
+"Curso",
+"Matrícula",
+"Ajustes",
+"PC"
+],
+"f": [
+"Boas-vindas na primeira abertura: escolher curso e ano de entrada, trazer os dados de outro aparelho pelo Google, importar o histórico ou ver o tutorial. O \"Pular\" do tutorial voltou a funcionar.",
+"Outros cursos: o app baixa do site só o arquivo do curso e do PPC escolhidos (disciplinas, pré e co-requisitos, horas, atividades complementares) e guarda uma cópia para usar sem internet.",
+"\"Algo errado aqui?\" em cada disciplina abre um formulário de correção já preenchido; selo \"conferido por alunos\" e revisor por curso; \"Buscar correções do curso\" em Ajustes.",
+"Tablet e dobrável: listas centralizadas com largura máxima.",
+"Notas pelo Gmail escondidas (limite de 100 pessoas do Google); continuam para quem já usava.",
+"Pacote para a Play Store (sem atualização própria) gerado a cada versão."
+],
+"l": [
+"Cada curso é um JSON público em cursos/ deste site; o PPC vale pelo ano de entrada (campo \"desde\"). Um workflow confere os arquivos em todo PR.",
+"As regras do app (CR, notas, faltas, matrícula, curso) foram para um módulo Kotlin puro, usado pelo celular e pelo app de Windows, que já gera instalador .msi no CI.",
+"Os testes passaram a rodar sem baixar o Android do Maven no meio da execução."
+],
+"x": "CursoJsonTest (4 testes); regras rodam também no CI de Windows."
 }
 ]
 }
