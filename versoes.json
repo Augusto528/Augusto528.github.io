@@ -747,6 +747,30 @@
 ],
 "l": [],
 "x": "A 1.1.1 não instala por cima; atualize direto para a 1.1.2. Assinatura inalterada."
+},
+{
+  "v": "v1.1.3-A",
+  "d": "18/12 18:50",
+  "st": 1,
+  "pr": "8, 11 (app-ufes)",
+  "t": "Escolha da marca da UFES, ícone com o brasão e Gmail escondido",
+  "a": [
+    "Ajustes",
+    "Tema",
+    "Ícone",
+    "Gmail"
+  ],
+  "f": [
+    "Ajustes › Tema e texto: escolha entre o brasão (colorido ou preto e branco) e os logos do manual da UFES (colorido, preto ou branco).",
+    "Ícone do app: brasão da UFES sobre fundo branco.",
+    "Notas por e-mail (Gmail) escondidas por completo (GMAIL_DISPONIVEL = false); nada pede mais o acesso ao Gmail. Login e Drive seguem iguais.",
+    "O instalador do Windows (ufes-v1.1.3-D.msi) sai junto no app-ufes, com a versão do PC que estava no main (PRs 7 e 9)."
+  ],
+  "l": [
+    "A marca escolhida é guardada nos Ajustes e desenhada por vetores (drawables), sem imagens pesadas.",
+    "Reativar o Gmail = trocar a constante para true."
+  ],
+  "x": "CI do PR 11 verde e testes da publicação verdes. Assinatura inalterada; instala por cima da 1.1.2."
 }
 ]
 }
