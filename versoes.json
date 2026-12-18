@@ -709,6 +709,29 @@
 "Os testes passaram a rodar sem baixar o Android do Maven no meio da execução."
 ],
 "x": "CursoJsonTest (4 testes); regras rodam também no CI de Windows."
+},
+{
+"v": "v1.1.1",
+"d": "18/12 08:05",
+"st": 1,
+"pr": "1, 2 (repositório público)",
+"t": "Versão para Windows completa, links da UFES e busca na escolha de curso",
+"a": [
+"PC",
+"Curso",
+"Início"
+],
+"f": [
+"Escolha de curso: busca pelo nome; nomes dos cursos legíveis no tema escuro (o mesmo nas boas-vindas e no tutorial).",
+"Versão para Windows (ufes-windows.msi): matérias, CR, notas, faltas, matriz do curso, matrícula com grade e choques, horas complementares, importação do histórico e da oferta em PDF, tema claro/escuro, ícone na bandeja com o resumo do widget e sincronização com o celular pelo Google Drive.",
+"Links da UFES: aba Links no PC e ícone de corrente na tela Matérias do celular (Portal do Aluno, AVA, cardápio do RU, Meu Pergamum, bibliotecas, calendário acadêmico, assistência estudantil, senha única, site da UFES)."
+],
+"l": [
+"O PC usa o mesmo banco do celular (mesmas entidades e versão), então o backup e a cópia do Drive abrem nos dois.",
+"Login Google do PC pelo navegador (cliente \"App para computador\", PKCE), só na pasta oculta do app no Drive; mesma regra de sincronização do celular.",
+"O código do app passou a ser público (github.com/Augusto528/app-ufes), sob GPL-3.0 com termos adicionais."
+],
+"x": "Instalador do PC: github.com/Augusto528/app-ufes/releases (ufes-windows.msi). CI mais econômico: um build por mudança, Windows só quando mexe no PC."
 }
 ]
 }
