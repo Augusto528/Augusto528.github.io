@@ -771,6 +771,24 @@
 "Reativar o Gmail = trocar a constante para true."
 ],
 "x": "CI do PR 11 verde e testes da publicação verdes. Assinatura inalterada; instala por cima da 1.1.2."
+},
+{
+  "v": "v1.1.4-A",
+  "d": "18/12 23:50",
+  "st": 1,
+  "pr": "14 (app-ufes)",
+  "t": "Corrige o travamento da aba Ajustes",
+  "a": [
+    "Ajustes",
+    "Marca"
+  ],
+  "f": [
+    "Corrigido: ao tocar em Ajustes na 1.1.3 o app travava (\"UFES não está respondendo\")."
+  ],
+  "l": [
+    "Causa: os brasões eram vetores de 400 a 550 KB, lidos na thread principal. Agora são PNGs de 256 px (cerca de 15 KB). Teste automático impede vetores pesados de marca."
+  ],
+  "x": "CI do PR 14 verde e testes da publicação verdes. Assinatura inalterada; instala por cima da 1.1.3. Só celular: o PC segue na 1.1.3-D."
 }
 ]
 }
