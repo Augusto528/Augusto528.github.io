@@ -1,37 +1,686 @@
 {
-"atualizado":"17/12/2026",
-"prs":33,
-"testes":156,
-"linhas":"~10,8 mil",
-"banco":[["1", "beta1", "Semestres e matérias"], ["2", "beta1", "Avaliações e critério de aprovação"], ["3", "beta1", "Horários, aulas e feriados"], ["4", "beta6", "Matérias concluídas (CR)"], ["5", "beta7", "Plano de ensino"], ["6", "beta12", "Plano de matrícula, horas complementares, anotações, tópicos revisados"], ["7", "beta14", "Contatos"], ["8", "beta17", "Categorias e pontos extras"], ["9", "beta24", "Oferta e turmas escolhidas"], ["10", "v1.0.0", "Anexos globais com vários arquivos"]],
-"versoes":[
-{"v": "v0.1.0-beta1", "d": "13/12 07:14", "pr": "1, 2, 3", "t": "Base: semestres, matérias, notas e faltas", "a": ["Notas", "Faltas", "Base"], "f": ["Projeto Android em Kotlin com Jetpack Compose e Material 3; tema claro e escuro.", "Semestres: criar, renomear, definir o atual, excluir. Matérias: criar, editar, arquivar, excluir com confirmação.", "Avaliações por matéria, com anel da média, indicadores e simulação por controles deslizantes marcada como PROJEÇÃO.", "Horários semanais por matéria geram as aulas do período; aba Faltas com pendências, aulas de hoje, grade e feriados.", "Backup e restauração do banco em arquivo, com validação e cópia de segurança antes de restaurar."], "l": ["Média parcial usa só o que já foi corrigido: avaliação pendente nunca vira zero.", "Calcula pontos garantidos, máximo possível e a média necessária no que falta.", "Prova final pelo Regimento da UFES: média 7 dispensa; nota final = (média + final) / 2, aprova com 5.", "Substitutiva troca a menor prova se for maior. Pesos todos zerados = média simples.", "Limite de faltas padrão = 25% da carga horária (frequência mínima de 75%).", "Aula que não aconteceu não conta; feriado remove só aulas sem registro e devolvê-lo traz as aulas de volta."], "x": "47 testes no CI: motor de notas (inclui matérias reais da planilha), motor de frequência, migrações e backup."},
-{"v": "v0.1.0-beta2", "d": "13/12 07:53", "pr": "4, 5", "t": "Nome UFES, ícone, catálogo do curso", "a": ["Curso", "Base"], "f": ["App passa a se chamar UFES, com ícone próprio (capelo com raio), sem marcas oficiais.", "Catálogo do curso embutido: 56 obrigatórias e 49 optativas. Ao digitar nome ou código, um toque preenche código, créditos, carga horária e se é optativa.", "Publicação por branch publicar/versão, que gera a release e a tag."], "l": ["Sugestão de 1 falta por hora (60 min) de aula."], "x": "49 testes; catálogo conferido contra as planilhas (56/49 itens, 195 créditos obrigatórios)."},
-{"v": "v0.1.0-beta3", "d": "13/12 12:30", "pr": "6", "t": "Importar o PDF de Horário Individual", "a": ["Importação", "Faltas"], "f": ["Lê o PDF “Horário Individual” do Portal do Aluno, offline, e cria semestre, matérias, horários e aulas previstas.", "Datas do semestre sugeridas pelo calendário da PROGRAD, editáveis."], "l": ["Lê a grade dias × horas, junta horas seguidas em blocos e conserta nomes quebrados pelo PDF.", "Cruza cada matéria com a matriz: créditos, código e obrigatória/optativa automáticos.", "Carga horária = horas semanais × 15; limite de faltas 25%.", "Reimportar não duplica nada."], "x": "54 testes, incluindo um ponta a ponta que monta um PDF, lê e grava no banco."},
-{"v": "v0.1.0-beta4", "d": "13/12 12:53", "pr": "7", "t": "Notas e presença mais simples", "a": ["Notas", "Faltas", "Visual"], "f": ["Avaliação com só nome, tipo, nota, máximo e peso. Nota vazia = pendente.", "Matéria com resumo essencial e seções recolhíveis (Notas, Avaliações, Presença, Outros).", "Faltas: hoje e últimos 7 dias com botão “Faltei”."], "l": ["Aula passada sem marcação conta como presença; só se marca a falta, que vale as horas do horário."], "x": "55 testes (novo: presença por padrão e horas presentes)."},
-{"v": "v0.1.0-beta5", "d": "13/12 13:02", "pr": "8", "t": "Tema escuro verde, abas e Optativas", "a": ["Visual", "Curso"], "f": ["Tema próprio escuro esverdeado.", "Matéria com abas Notas, Avaliações, Presença e Outros.", "Cards com etiquetas de situação e linha de formação.", "Nova aba Optativas: as 49 optativas com filtro por linha e marcação de cursada ou cursando."], "l": ["Situação de cada optativa vem das matérias que o aluno já cadastrou."], "x": "56 testes."},
-{"v": "v0.1.0-beta6", "d": "13/12 13:20", "pr": "9", "t": "Pré-requisitos das optativas e CR", "a": ["Curso", "Notas"], "f": ["Optativas com etiqueta Pode fazer / Pode fazer no próximo / Travada, mostrando o que falta.", "CR acumulado no painel.", "Histórico da planilha carregado (removido depois, na beta16)."], "l": ["CR = Σ(nota × créditos) / Σ créditos. Disciplina refeita conta as duas tentativas (decisão do Augusto).", "“Pode fazer no próximo” considera o que está sendo cursado agora."], "x": "61 testes; CR conferido contra a planilha.", "db": "4"},
-{"v": "v0.1.0-beta7", "d": "13/12 13:45", "pr": "10", "t": "Importar plano de ensino em PDF", "a": ["Importação", "Notas"], "f": ["Lê o plano de ensino e mostra uma prévia antes de criar as avaliações.", "Guarda também fórmula da final, pontos extras, assunto de cada avaliação, conteúdo com horas, turma, pré-requisitos e bibliografia."], "l": ["Pesos lidos de fórmulas (MP = 0,15·TE1 + 0,35·P1…), porcentagens ou “peso N”, em qualquer quantidade.", "A média de aprovação do plano (ex.: 6,7) passa a valer na matéria.", "Se não entende o texto, não inventa: mostra o trecho e pede cadastro manual.", "Avaliação de mesmo nome recebe o peso e mantém a nota."], "x": "LeitorPlanoTest (7) com um plano real e formatos alternativos; ImportadorPlanoTest.", "db": "5"},
-{"v": "v0.1.0-beta8", "d": "13/12 14:16", "pr": "11", "t": "Plano com IA, datas e alerta de atenção", "a": ["Importação", "Notas", "Faltas"], "f": ["Menu ⋮ na matéria com “Importar plano (PDF)” e “Importar plano com IA”.", "Data opcional em cada avaliação.", "Painel separa obrigatórias e optativas.", "Faltas: aulas passadas em pastas por matéria."], "l": ["Plano com IA sem API: o app monta um prompt pedindo JSON, a pessoa cola na IA e cola a resposta de volta. O app valida nomes, pesos > 0, repetidos e soma dos pesos. Nada sai do aparelho.", "“Pedindo atenção” usa só avaliações corrigidas: média abaixo da aprovação, final, reprovado ou impossível passar direto."], "x": "RespostaIaTest (6) e novos casos nos motores."},
-{"v": "v0.1.0-beta9", "d": "13/12 14:27", "pr": "12", "t": "Ajustes em seções e Abrir no Gemini", "a": ["Visual", "Importação", "Faltas"], "f": ["Ajustes em seções: Frequência, Importação com IA, Obrigatórias e optativas, Backup, Sobre.", "Botão que copia o prompt e abre o app da IA (Gemini ou ChatGPT), ou o site."], "l": ["Alerta de faltas ao chegar a 60, 70, 80 ou 90% do limite (padrão 80%)."], "x": "MotorFrequenciaTest com o limiar escolhido."},
-{"v": "v0.1.0-beta10", "d": "13/12 18:30", "pr": "13", "t": "Sincronização pelo Google Drive e Agenda", "a": ["Google", "Sincronização"], "f": ["Cópia do banco na pasta oculta do app no Drive; sincroniza ao abrir, ao sair e em “Sincronizar agora”.", "Google Agenda: avaliações com data (avisos 3 e 1 dia antes) e grade semanal sem feriados."], "l": ["Regra de sincronização pura: nada, enviar, baixar ou conflito, conforme quem mudou desde a última vez.", "No conflito pergunta qual versão vale e guarda a outra no aparelho.", "Na agenda só mexe em eventos marcados #app-ufes."], "x": "DecisaoSyncTest e EventosAgendaTest (fusos, exceções de data, avisos)."},
-{"v": "v0.1.0-beta11", "d": "13/12 18:46", "pr": "14", "t": "Lembretes, simulador de CR e progresso", "a": ["Notas", "Curso"], "f": ["Lembretes de avaliação 3 dias e 1 dia antes (só com data e sem nota), offline.", "Simulador “e se” do CR: tocar no CR e mexer nas notas das matérias em curso.", "Progresso do curso: obrigatórias e créditos concluídos, faltantes por período, estimativa de períodos.", "Bibliografia com atalhos para Google Livros e Biblioteca UFES."], "l": ["Lembretes rodam a cada 6 h (WorkManager) e não repetem."], "x": "LembretesTest (3) e progresso do curso."},
-{"v": "v0.1.0-beta12", "d": "13/12 19:04", "pr": "15", "t": "Aba Curso, checklist de estudo e anotações", "a": ["Curso", "Anexos"], "f": ["Aba Curso: planejador de matrícula e horas complementares com certificado anexado.", "Checklist de estudo nos tópicos do plano de ensino.", "Anotações por matéria com foto ou PDF."], "l": ["Planejador soma créditos e CH e avisa conflito de horário.", "Reimportar o plano mantém os tópicos marcados."], "x": "PlanejadorTest (2) e ChecklistEstudoTest.", "db": "6"},
-{"v": "v0.1.0-beta13", "d": "13/12 19:15", "pr": "16", "t": "Widget na tela inicial", "a": ["Widget"], "f": ["Widget 4×2 com próxima aula, próxima avaliação e a matéria com menos faltas sobrando."], "l": ["Atualiza a cada 30 min e ao sair do app."], "x": "ResumoWidgetTest (2)."},
-{"v": "v0.1.0-beta14", "d": "13/12 19:48", "pr": "17", "t": "Calendário acadêmico, dia de prova e contatos", "a": ["Curso", "Notas"], "f": ["Calendário acadêmico oficial da UFES na aba Curso, com avisos de prazos.", "Botão para adicionar os feriados oficiais do semestre.", "Card “dia de prova” no painel na véspera e no dia.", "Contatos por matéria."], "l": ["Datas tiradas das resoluções do CEPE (139/2025, 144/2026, Decisão Ad Referendum 10/2026 e 173/2026 para 2027).", "O card de prova mostra assunto, tópicos ainda não revisados e a média que falta."], "x": "CalendarioUfesTest (4).", "db": "7"},
-{"v": "v0.1.0-beta15", "d": "13/12 20:07", "pr": "18", "t": "Histórico escolar em PDF e widget configurável", "a": ["Importação", "Notas", "Widget"], "f": ["Importa o Histórico Acadêmico do Portal: atualiza nota, situação, código, créditos, CH e semestre sem duplicar.", "Widget configurável: escolher itens, redimensionável desde 2×1."], "l": ["CR mostrado com duas casas sem arredondar, como no histórico oficial (regra inferida comparando com o documento).", "Avaliações, faltas e anotações existentes são preservadas na importação."], "x": "LeitorHistoricoTest (4), ImportadorHistoricoTest (2), ResumoWidgetItensTest (2)."},
-{"v": "v0.1.0-beta16", "d": "13/12 20:29", "pr": "19", "t": "App começa vazio", "a": ["Base"], "f": ["Instalação nova começa sem notas; dados da planilha ficam só nos testes."], "l": ["Quem já tinha o app mantém os dados: nada é apagado."], "x": "Testes do CR passam a usar a planilha como dado de teste."},
-{"v": "v0.1.0-beta17", "d": "13/12 20:47", "pr": "20", "t": "Categorias, pontos extras e limites", "a": ["Notas"], "f": ["Categorias de avaliação com peso e forma de cálculo.", "Avaliação aceita nota acima do valor.", "Pontos extras na média final, numa categoria ou numa avaliação.", "Limites por matéria: avaliação ≤ valor, categoria ≤ 10, média ≤ 10."], "l": ["Categoria calcula por soma, média ou média ponderada; “descartar a menor” só quando todas têm nota.", "Nota necessária exata quando a conta é linear; com descarte, extras ou limites, busca numérica arredondada para cima (nunca promete menos).", "Sem categorias, a conta é idêntica à anterior."], "x": "MotorNotasCategoriasTest (5); testes antigos inalterados.", "db": "8"},
-{"v": "v0.1.0-beta18", "d": "13/12 20:57", "pr": "21", "t": "CR projetado ao vivo", "a": ["Notas"], "f": ["No card do CR, a projeção com as notas parciais e a seta ↑/↓/=."], "l": ["CR oficial + matérias em curso, cada uma com a média do que já foi corrigido. Pendente não entra como zero."], "x": "Coberto pelos testes do MotorCR."},
-{"v": "v0.1.0-beta19", "d": "13/12 21:07", "pr": "22", "t": "Notas pelo e-mail institucional (teste)", "a": ["Google", "Notas"], "f": ["Ajustes › Notas por e-mail: busca no Gmail notas enviadas pelos professores e mostra uma prévia editável."], "l": ["Lê até 40 e-mails dos últimos 120 dias que falam em nota.", "Acha a matéria pelo nome ou código e a nota na linha com a matrícula ou o nome.", "Só grava o que for marcado; e-mail ambíguo pode ir para a IA."], "x": "LeitorEmailNotasTest (4)."},
-{"v": "v0.1.0-beta20", "d": "13/12 21:35", "pr": "23", "t": "Agenda configurável e datas sem barra", "a": ["Google", "Base"], "f": ["Escolher o que vai para a agenda: provas, outras avaliações, aulas, calendário acadêmico."], "l": ["Datas aceitam 14092026, 14-9-26, 14.09.2026 (muitos teclados numéricos não têm “/”).", "Desligar um tipo remove os eventos dele; atualizações da agenda não rodam em paralelo."], "x": "DatasTest (2) e EventosAgendaTest."},
-{"v": "v0.1.0-beta21", "d": "13/12 22:00", "pr": "24, 25", "t": "Horas complementares, meta de CR, desempenho e exportar", "a": ["Curso", "Notas", "Google", "Faltas"], "f": ["E-mail: prévia compacta agrupada por matéria e leitura do Google Sala de Aula.", "Horas complementares do PPC 2022 com as 20 atividades e seus eixos.", "Meta de CR, “Faltei hoje”, desempenho por semestre e por tipo de avaliação.", "Exportar boletim em PDF e avaliações em .ics."], "l": ["Sala de Aula: lê “4/5” e converte para a escala da avaliação (4/5 numa de 10 = 8). Hora nunca vira nota.", "Horas complementares: mínimo de 165 h, até 120 h por eixo (Res. CEPE 46/2021).", "Meta de CR: média mínima nos próximos créditos = (meta × créditos totais − soma atual) / créditos novos."], "x": "LeitorEmailSalaDeAulaTest, AtividadesComplementaresTest, MetaDesempenhoTest, IcsTest."},
-{"v": "v0.1.0-beta22", "d": "13/12 23:24", "pr": "26", "t": "Visual moderno", "a": ["Visual"], "f": ["Tema quase preto, cantos grandes, títulos fortes, cabeçalho em gradiente da cor da matéria.", "Aba Notas com números grandes e barra 0–10; “E se” com resultado no topo.", "Faltas com barra do limite, próxima aula e grade visual; Optativas com busca e chips; Curso em linha do tempo."], "l": ["“Precisa de X” ganha cor pela dificuldade.", "Correção: o simulador de CR divergia do painel porque matéria sem nota entrava como 7."], "x": "Suíte completa no CI."},
-{"v": "v0.1.0-beta23", "d": "13/12 23:32", "pr": "27", "t": "Tutorial, backup semanal, resumo do semestre e aparência", "a": ["Visual", "Google", "Notas"], "f": ["Tutorial de 6 telas na primeira abertura, com Pular sempre visível.", "Backup semanal no Drive guardando as 4 últimas cópias, com restaurar.", "Resumo do semestre: CR do semestre, faltas, melhor e pior matéria, evolução.", "Aparência: tema, cor de destaque, tamanho do texto, aba inicial e blocos do painel."], "l": ["O card de resumo aparece no painel nas 2 últimas semanas do período.", "Backup semanal independe da sincronização."], "x": "Suíte completa no CI."},
-{"v": "v0.1.0-beta24", "d": "15/12 00:15", "pr": "28", "t": "Aba Matrícula e horário ideal", "a": ["Curso", "Importação", "Notas"], "f": ["Importa o PDF “Relatório Oferta” (testado com 71 disciplinas de 2027/1): turmas, horários, docente e vagas.", "Montar horário: escolher turmas e ver a grade com choques e co-requisitos.", "Obrigatórias: as 56 do PPC 2022 por período, com pré e co-requisitos oficiais.", "Cada avaliação ganha seu card com pontos extras próprios."], "l": ["Chance de passar pela nota que ainda falta: menos de 3 = quase garantido, menos de 5 = alta, 5 ou mais = baixa.", "Opção de contar as prováveis como aprovadas ao liberar matérias.", "Co-requisito não trava, só avisa. Período estimado = semestres cursados + 1, ajustável."], "x": "ChancesTest, LeitorOfertaTest, MatriculaTest, ImportadorOfertaTest (PDF real).", "db": "9"},
-{"v": "v0.1.0-beta25", "d": "15/12 10:52", "pr": "29", "t": "Notas e Avaliações numa aba só", "a": ["Notas", "Curso", "Visual"], "f": ["Uma aba Notas com números, cards das avaliações, “E se”, regras, categorias e extras.", "Montador de horário com pastas por tipo e situação; cards recolhíveis salvos no aparelho."], "l": ["“Precisa de” na escala da avaliação pendente: um trabalho valendo 3 mostra “2,1 de 3”, não “7”. Com valores diferentes, uma conta para cada.", "A chance de passar continua na escala 0–10."], "x": "NecessariaNaEscalaTest e suíte completa."},
-{"v": "v0.1.0-beta26", "d": "15/12 12:46", "pr": "30", "t": "Sincronização automática entre aparelhos", "a": ["Sincronização", "Google"], "f": ["Com o app aberto, confere o Drive ao voltar ao app e periodicamente; envia cada mudança poucos segundos depois.", "Dados do outro aparelho entram sem reiniciar o app."], "l": ["Envio 3 s após a última edição (junta edições seguidas).", "“Mudou aqui” compara o conteúdo (SHA-256 das tabelas), não um contador: gravar o mesmo valor não gera conflito falso.", "Aplicação ao vivo: copia as tabelas numa transação e as telas se atualizam sozinhas."], "x": "Teste Robolectric de aplicação ao vivo."},
-{"v": "v0.1.0-beta27", "d": "15/12 22:12", "pr": "31", "t": "Sincronização: identidade pelo conteúdo", "a": ["Sincronização"], "f": ["Ajustes mostra a conta Google e a hora da cópia do Drive.", "Botões “Este está errado: trazer do Drive” e “Este está certo: enviar”."], "l": ["Cópia do Drive identificada por arquivo + md5, não só pelo número de versão (que podia coincidir).", "Conflito sem perguntar: vale a mudança mais recente; a outra fica guardada no aparelho.", "Guarda uma cópia antes de baixar."], "x": "DecisaoSyncTest atualizado."},
-{"v": "v1.0.0", "d": "17/12 09:39", "st": 1, "pr": "32", "t": "Versão 1.0: anexos, formatura, agenda de estudo, busca", "a": ["Anexos", "Curso", "Notas", "Widget", "Sincronização", "Visual"], "f": ["Anexos globais ligados a matéria e aula, com vários arquivos rotulados, sincronizados pelo Drive.", "Matrícula › Formatura: simula os semestres até a formatura.", "Montagens de horário A e B com “Comparar”.", "Agenda de estudo automática com lembrete de manhã.", "Avisos de semana de provas e resumo do domingo; busca global; tela “Lançar notas”.", "Widget com botões Faltei e Nota; card “Hoje” no painel; gráfico da evolução do CR.", "Versões anteriores da sincronização guardadas, com opção de voltar."], "l": ["Anexo novo aponta para a aula de hoje da matéria, ou para a última que passou.", "Formatura: a cada semestre entram as obrigatórias liberadas, do período mais baixo ao mais alto, até o limite de horas (padrão 450 h); o espaço que sobra vai para os 240 h de optativas. Supõe oferta todo semestre; máximo de 15 semestres.", "Agenda de estudo: prova 6 h, outras 3 h, vezes (0,75 + dificuldade); janela de 7 dias para prova e 4 para o resto; cada hora vai para o dia mais livre, sem passar do limite diário.", "Plano de ensino passa a ler as datas do cronograma."], "x": "PlanoFormatura, AgendaEstudo, avisos, Busca, datas do plano, aula do anexo e migração 9→10.", "db": "10"},
-{"v": "v1.0.1", "d": "17/12 16:09", "st": 1, "pr": "33", "t": "Atualização automática pelo próprio app", "a": ["Base"], "f": ["Ao abrir, o app avisa quando há versão nova, mostra as notas, baixa o APK e abre o instalador."], "l": ["Consulta a última release pública do repositório do site (o código continua privado; só o APK é espelhado).", "Comparação de versões própria; versão de depuração não procura atualização.", "O Android sempre pede um toque em Instalar."], "x": "VersaoTest."}
-]}
+"atualizado": "18/12/2026",
+"prs": 34,
+"testes": 162,
+"linhas": "~11,0 mil",
+"banco": [
+[
+"1",
+"beta1",
+"Semestres e matérias"
+],
+[
+"2",
+"beta1",
+"Avaliações e critério de aprovação"
+],
+[
+"3",
+"beta1",
+"Horários, aulas e feriados"
+],
+[
+"4",
+"beta6",
+"Matérias concluídas (CR)"
+],
+[
+"5",
+"beta7",
+"Plano de ensino"
+],
+[
+"6",
+"beta12",
+"Plano de matrícula, horas complementares, anotações, tópicos revisados"
+],
+[
+"7",
+"beta14",
+"Contatos"
+],
+[
+"8",
+"beta17",
+"Categorias e pontos extras"
+],
+[
+"9",
+"beta24",
+"Oferta e turmas escolhidas"
+],
+[
+"10",
+"v1.0.0",
+"Anexos globais com vários arquivos"
+]
+],
+"versoes": [
+{
+"v": "v0.1.0-beta1",
+"d": "13/12 07:14",
+"pr": "1, 2, 3",
+"t": "Base: semestres, matérias, notas e faltas",
+"a": [
+"Notas",
+"Faltas",
+"Base"
+],
+"f": [
+"Projeto Android em Kotlin com Jetpack Compose e Material 3; tema claro e escuro.",
+"Semestres: criar, renomear, definir o atual, excluir. Matérias: criar, editar, arquivar, excluir com confirmação.",
+"Avaliações por matéria, com anel da média, indicadores e simulação por controles deslizantes marcada como PROJEÇÃO.",
+"Horários semanais por matéria geram as aulas do período; aba Faltas com pendências, aulas de hoje, grade e feriados.",
+"Backup e restauração do banco em arquivo, com validação e cópia de segurança antes de restaurar."
+],
+"l": [
+"Média parcial usa só o que já foi corrigido: avaliação pendente nunca vira zero.",
+"Calcula pontos garantidos, máximo possível e a média necessária no que falta.",
+"Prova final pelo Regimento da UFES: média 7 dispensa; nota final = (média + final) / 2, aprova com 5.",
+"Substitutiva troca a menor prova se for maior. Pesos todos zerados = média simples.",
+"Limite de faltas padrão = 25% da carga horária (frequência mínima de 75%).",
+"Aula que não aconteceu não conta; feriado remove só aulas sem registro e devolvê-lo traz as aulas de volta."
+],
+"x": "47 testes no CI: motor de notas (inclui matérias reais da planilha), motor de frequência, migrações e backup."
+},
+{
+"v": "v0.1.0-beta2",
+"d": "13/12 07:53",
+"pr": "4, 5",
+"t": "Nome UFES, ícone, catálogo do curso",
+"a": [
+"Curso",
+"Base"
+],
+"f": [
+"App passa a se chamar UFES, com ícone próprio (capelo com raio), sem marcas oficiais.",
+"Catálogo do curso embutido: 56 obrigatórias e 49 optativas. Ao digitar nome ou código, um toque preenche código, créditos, carga horária e se é optativa.",
+"Publicação por branch publicar/versão, que gera a release e a tag."
+],
+"l": [
+"Sugestão de 1 falta por hora (60 min) de aula."
+],
+"x": "49 testes; catálogo conferido contra as planilhas (56/49 itens, 195 créditos obrigatórios)."
+},
+{
+"v": "v0.1.0-beta3",
+"d": "13/12 12:30",
+"pr": "6",
+"t": "Importar o PDF de Horário Individual",
+"a": [
+"Importação",
+"Faltas"
+],
+"f": [
+"Lê o PDF “Horário Individual” do Portal do Aluno, offline, e cria semestre, matérias, horários e aulas previstas.",
+"Datas do semestre sugeridas pelo calendário da PROGRAD, editáveis."
+],
+"l": [
+"Lê a grade dias × horas, junta horas seguidas em blocos e conserta nomes quebrados pelo PDF.",
+"Cruza cada matéria com a matriz: créditos, código e obrigatória/optativa automáticos.",
+"Carga horária = horas semanais × 15; limite de faltas 25%.",
+"Reimportar não duplica nada."
+],
+"x": "54 testes, incluindo um ponta a ponta que monta um PDF, lê e grava no banco."
+},
+{
+"v": "v0.1.0-beta4",
+"d": "13/12 12:53",
+"pr": "7",
+"t": "Notas e presença mais simples",
+"a": [
+"Notas",
+"Faltas",
+"Visual"
+],
+"f": [
+"Avaliação com só nome, tipo, nota, máximo e peso. Nota vazia = pendente.",
+"Matéria com resumo essencial e seções recolhíveis (Notas, Avaliações, Presença, Outros).",
+"Faltas: hoje e últimos 7 dias com botão “Faltei”."
+],
+"l": [
+"Aula passada sem marcação conta como presença; só se marca a falta, que vale as horas do horário."
+],
+"x": "55 testes (novo: presença por padrão e horas presentes)."
+},
+{
+"v": "v0.1.0-beta5",
+"d": "13/12 13:02",
+"pr": "8",
+"t": "Tema escuro verde, abas e Optativas",
+"a": [
+"Visual",
+"Curso"
+],
+"f": [
+"Tema próprio escuro esverdeado.",
+"Matéria com abas Notas, Avaliações, Presença e Outros.",
+"Cards com etiquetas de situação e linha de formação.",
+"Nova aba Optativas: as 49 optativas com filtro por linha e marcação de cursada ou cursando."
+],
+"l": [
+"Situação de cada optativa vem das matérias que o aluno já cadastrou."
+],
+"x": "56 testes."
+},
+{
+"v": "v0.1.0-beta6",
+"d": "13/12 13:20",
+"pr": "9",
+"t": "Pré-requisitos das optativas e CR",
+"a": [
+"Curso",
+"Notas"
+],
+"f": [
+"Optativas com etiqueta Pode fazer / Pode fazer no próximo / Travada, mostrando o que falta.",
+"CR acumulado no painel.",
+"Histórico da planilha carregado (removido depois, na beta16)."
+],
+"l": [
+"CR = Σ(nota × créditos) / Σ créditos. Disciplina refeita conta as duas tentativas (decisão do Augusto).",
+"“Pode fazer no próximo” considera o que está sendo cursado agora."
+],
+"x": "61 testes; CR conferido contra a planilha.",
+"db": "4"
+},
+{
+"v": "v0.1.0-beta7",
+"d": "13/12 13:45",
+"pr": "10",
+"t": "Importar plano de ensino em PDF",
+"a": [
+"Importação",
+"Notas"
+],
+"f": [
+"Lê o plano de ensino e mostra uma prévia antes de criar as avaliações.",
+"Guarda também fórmula da final, pontos extras, assunto de cada avaliação, conteúdo com horas, turma, pré-requisitos e bibliografia."
+],
+"l": [
+"Pesos lidos de fórmulas (MP = 0,15·TE1 + 0,35·P1…), porcentagens ou “peso N”, em qualquer quantidade.",
+"A média de aprovação do plano (ex.: 6,7) passa a valer na matéria.",
+"Se não entende o texto, não inventa: mostra o trecho e pede cadastro manual.",
+"Avaliação de mesmo nome recebe o peso e mantém a nota."
+],
+"x": "LeitorPlanoTest (7) com um plano real e formatos alternativos; ImportadorPlanoTest.",
+"db": "5"
+},
+{
+"v": "v0.1.0-beta8",
+"d": "13/12 14:16",
+"pr": "11",
+"t": "Plano com IA, datas e alerta de atenção",
+"a": [
+"Importação",
+"Notas",
+"Faltas"
+],
+"f": [
+"Menu ⋮ na matéria com “Importar plano (PDF)” e “Importar plano com IA”.",
+"Data opcional em cada avaliação.",
+"Painel separa obrigatórias e optativas.",
+"Faltas: aulas passadas em pastas por matéria."
+],
+"l": [
+"Plano com IA sem API: o app monta um prompt pedindo JSON, a pessoa cola na IA e cola a resposta de volta. O app valida nomes, pesos > 0, repetidos e soma dos pesos. Nada sai do aparelho.",
+"“Pedindo atenção” usa só avaliações corrigidas: média abaixo da aprovação, final, reprovado ou impossível passar direto."
+],
+"x": "RespostaIaTest (6) e novos casos nos motores."
+},
+{
+"v": "v0.1.0-beta9",
+"d": "13/12 14:27",
+"pr": "12",
+"t": "Ajustes em seções e Abrir no Gemini",
+"a": [
+"Visual",
+"Importação",
+"Faltas"
+],
+"f": [
+"Ajustes em seções: Frequência, Importação com IA, Obrigatórias e optativas, Backup, Sobre.",
+"Botão que copia o prompt e abre o app da IA (Gemini ou ChatGPT), ou o site."
+],
+"l": [
+"Alerta de faltas ao chegar a 60, 70, 80 ou 90% do limite (padrão 80%)."
+],
+"x": "MotorFrequenciaTest com o limiar escolhido."
+},
+{
+"v": "v0.1.0-beta10",
+"d": "13/12 18:30",
+"pr": "13",
+"t": "Sincronização pelo Google Drive e Agenda",
+"a": [
+"Google",
+"Sincronização"
+],
+"f": [
+"Cópia do banco na pasta oculta do app no Drive; sincroniza ao abrir, ao sair e em “Sincronizar agora”.",
+"Google Agenda: avaliações com data (avisos 3 e 1 dia antes) e grade semanal sem feriados."
+],
+"l": [
+"Regra de sincronização pura: nada, enviar, baixar ou conflito, conforme quem mudou desde a última vez.",
+"No conflito pergunta qual versão vale e guarda a outra no aparelho.",
+"Na agenda só mexe em eventos marcados #app-ufes."
+],
+"x": "DecisaoSyncTest e EventosAgendaTest (fusos, exceções de data, avisos)."
+},
+{
+"v": "v0.1.0-beta11",
+"d": "13/12 18:46",
+"pr": "14",
+"t": "Lembretes, simulador de CR e progresso",
+"a": [
+"Notas",
+"Curso"
+],
+"f": [
+"Lembretes de avaliação 3 dias e 1 dia antes (só com data e sem nota), offline.",
+"Simulador “e se” do CR: tocar no CR e mexer nas notas das matérias em curso.",
+"Progresso do curso: obrigatórias e créditos concluídos, faltantes por período, estimativa de períodos.",
+"Bibliografia com atalhos para Google Livros e Biblioteca UFES."
+],
+"l": [
+"Lembretes rodam a cada 6 h (WorkManager) e não repetem."
+],
+"x": "LembretesTest (3) e progresso do curso."
+},
+{
+"v": "v0.1.0-beta12",
+"d": "13/12 19:04",
+"pr": "15",
+"t": "Aba Curso, checklist de estudo e anotações",
+"a": [
+"Curso",
+"Anexos"
+],
+"f": [
+"Aba Curso: planejador de matrícula e horas complementares com certificado anexado.",
+"Checklist de estudo nos tópicos do plano de ensino.",
+"Anotações por matéria com foto ou PDF."
+],
+"l": [
+"Planejador soma créditos e CH e avisa conflito de horário.",
+"Reimportar o plano mantém os tópicos marcados."
+],
+"x": "PlanejadorTest (2) e ChecklistEstudoTest.",
+"db": "6"
+},
+{
+"v": "v0.1.0-beta13",
+"d": "13/12 19:15",
+"pr": "16",
+"t": "Widget na tela inicial",
+"a": [
+"Widget"
+],
+"f": [
+"Widget 4×2 com próxima aula, próxima avaliação e a matéria com menos faltas sobrando."
+],
+"l": [
+"Atualiza a cada 30 min e ao sair do app."
+],
+"x": "ResumoWidgetTest (2)."
+},
+{
+"v": "v0.1.0-beta14",
+"d": "13/12 19:48",
+"pr": "17",
+"t": "Calendário acadêmico, dia de prova e contatos",
+"a": [
+"Curso",
+"Notas"
+],
+"f": [
+"Calendário acadêmico oficial da UFES na aba Curso, com avisos de prazos.",
+"Botão para adicionar os feriados oficiais do semestre.",
+"Card “dia de prova” no painel na véspera e no dia.",
+"Contatos por matéria."
+],
+"l": [
+"Datas tiradas das resoluções do CEPE (139/2025, 144/2026, Decisão Ad Referendum 10/2026 e 173/2026 para 2027).",
+"O card de prova mostra assunto, tópicos ainda não revisados e a média que falta."
+],
+"x": "CalendarioUfesTest (4).",
+"db": "7"
+},
+{
+"v": "v0.1.0-beta15",
+"d": "13/12 20:07",
+"pr": "18",
+"t": "Histórico escolar em PDF e widget configurável",
+"a": [
+"Importação",
+"Notas",
+"Widget"
+],
+"f": [
+"Importa o Histórico Acadêmico do Portal: atualiza nota, situação, código, créditos, CH e semestre sem duplicar.",
+"Widget configurável: escolher itens, redimensionável desde 2×1."
+],
+"l": [
+"CR mostrado com duas casas sem arredondar, como no histórico oficial (regra inferida comparando com o documento).",
+"Avaliações, faltas e anotações existentes são preservadas na importação."
+],
+"x": "LeitorHistoricoTest (4), ImportadorHistoricoTest (2), ResumoWidgetItensTest (2)."
+},
+{
+"v": "v0.1.0-beta16",
+"d": "13/12 20:29",
+"pr": "19",
+"t": "App começa vazio",
+"a": [
+"Base"
+],
+"f": [
+"Instalação nova começa sem notas; dados da planilha ficam só nos testes."
+],
+"l": [
+"Quem já tinha o app mantém os dados: nada é apagado."
+],
+"x": "Testes do CR passam a usar a planilha como dado de teste."
+},
+{
+"v": "v0.1.0-beta17",
+"d": "13/12 20:47",
+"pr": "20",
+"t": "Categorias, pontos extras e limites",
+"a": [
+"Notas"
+],
+"f": [
+"Categorias de avaliação com peso e forma de cálculo.",
+"Avaliação aceita nota acima do valor.",
+"Pontos extras na média final, numa categoria ou numa avaliação.",
+"Limites por matéria: avaliação ≤ valor, categoria ≤ 10, média ≤ 10."
+],
+"l": [
+"Categoria calcula por soma, média ou média ponderada; “descartar a menor” só quando todas têm nota.",
+"Nota necessária exata quando a conta é linear; com descarte, extras ou limites, busca numérica arredondada para cima (nunca promete menos).",
+"Sem categorias, a conta é idêntica à anterior."
+],
+"x": "MotorNotasCategoriasTest (5); testes antigos inalterados.",
+"db": "8"
+},
+{
+"v": "v0.1.0-beta18",
+"d": "13/12 20:57",
+"pr": "21",
+"t": "CR projetado ao vivo",
+"a": [
+"Notas"
+],
+"f": [
+"No card do CR, a projeção com as notas parciais e a seta ↑/↓/=."
+],
+"l": [
+"CR oficial + matérias em curso, cada uma com a média do que já foi corrigido. Pendente não entra como zero."
+],
+"x": "Coberto pelos testes do MotorCR."
+},
+{
+"v": "v0.1.0-beta19",
+"d": "13/12 21:07",
+"pr": "22",
+"t": "Notas pelo e-mail institucional (teste)",
+"a": [
+"Google",
+"Notas"
+],
+"f": [
+"Ajustes › Notas por e-mail: busca no Gmail notas enviadas pelos professores e mostra uma prévia editável."
+],
+"l": [
+"Lê até 40 e-mails dos últimos 120 dias que falam em nota.",
+"Acha a matéria pelo nome ou código e a nota na linha com a matrícula ou o nome.",
+"Só grava o que for marcado; e-mail ambíguo pode ir para a IA."
+],
+"x": "LeitorEmailNotasTest (4)."
+},
+{
+"v": "v0.1.0-beta20",
+"d": "13/12 21:35",
+"pr": "23",
+"t": "Agenda configurável e datas sem barra",
+"a": [
+"Google",
+"Base"
+],
+"f": [
+"Escolher o que vai para a agenda: provas, outras avaliações, aulas, calendário acadêmico."
+],
+"l": [
+"Datas aceitam 14092026, 14-9-26, 14.09.2026 (muitos teclados numéricos não têm “/”).",
+"Desligar um tipo remove os eventos dele; atualizações da agenda não rodam em paralelo."
+],
+"x": "DatasTest (2) e EventosAgendaTest."
+},
+{
+"v": "v0.1.0-beta21",
+"d": "13/12 22:00",
+"pr": "24, 25",
+"t": "Horas complementares, meta de CR, desempenho e exportar",
+"a": [
+"Curso",
+"Notas",
+"Google",
+"Faltas"
+],
+"f": [
+"E-mail: prévia compacta agrupada por matéria e leitura do Google Sala de Aula.",
+"Horas complementares do PPC 2022 com as 20 atividades e seus eixos.",
+"Meta de CR, “Faltei hoje”, desempenho por semestre e por tipo de avaliação.",
+"Exportar boletim em PDF e avaliações em .ics."
+],
+"l": [
+"Sala de Aula: lê “4/5” e converte para a escala da avaliação (4/5 numa de 10 = 8). Hora nunca vira nota.",
+"Horas complementares: mínimo de 165 h, até 120 h por eixo (Res. CEPE 46/2021).",
+"Meta de CR: média mínima nos próximos créditos = (meta × créditos totais − soma atual) / créditos novos."
+],
+"x": "LeitorEmailSalaDeAulaTest, AtividadesComplementaresTest, MetaDesempenhoTest, IcsTest."
+},
+{
+"v": "v0.1.0-beta22",
+"d": "13/12 23:24",
+"pr": "26",
+"t": "Visual moderno",
+"a": [
+"Visual"
+],
+"f": [
+"Tema quase preto, cantos grandes, títulos fortes, cabeçalho em gradiente da cor da matéria.",
+"Aba Notas com números grandes e barra 0–10; “E se” com resultado no topo.",
+"Faltas com barra do limite, próxima aula e grade visual; Optativas com busca e chips; Curso em linha do tempo."
+],
+"l": [
+"“Precisa de X” ganha cor pela dificuldade.",
+"Correção: o simulador de CR divergia do painel porque matéria sem nota entrava como 7."
+],
+"x": "Suíte completa no CI."
+},
+{
+"v": "v0.1.0-beta23",
+"d": "13/12 23:32",
+"pr": "27",
+"t": "Tutorial, backup semanal, resumo do semestre e aparência",
+"a": [
+"Visual",
+"Google",
+"Notas"
+],
+"f": [
+"Tutorial de 6 telas na primeira abertura, com Pular sempre visível.",
+"Backup semanal no Drive guardando as 4 últimas cópias, com restaurar.",
+"Resumo do semestre: CR do semestre, faltas, melhor e pior matéria, evolução.",
+"Aparência: tema, cor de destaque, tamanho do texto, aba inicial e blocos do painel."
+],
+"l": [
+"O card de resumo aparece no painel nas 2 últimas semanas do período.",
+"Backup semanal independe da sincronização."
+],
+"x": "Suíte completa no CI."
+},
+{
+"v": "v0.1.0-beta24",
+"d": "15/12 00:15",
+"pr": "28",
+"t": "Aba Matrícula e horário ideal",
+"a": [
+"Curso",
+"Importação",
+"Notas"
+],
+"f": [
+"Importa o PDF “Relatório Oferta” (testado com 71 disciplinas de 2027/1): turmas, horários, docente e vagas.",
+"Montar horário: escolher turmas e ver a grade com choques e co-requisitos.",
+"Obrigatórias: as 56 do PPC 2022 por período, com pré e co-requisitos oficiais.",
+"Cada avaliação ganha seu card com pontos extras próprios."
+],
+"l": [
+"Chance de passar pela nota que ainda falta: menos de 3 = quase garantido, menos de 5 = alta, 5 ou mais = baixa.",
+"Opção de contar as prováveis como aprovadas ao liberar matérias.",
+"Co-requisito não trava, só avisa. Período estimado = semestres cursados + 1, ajustável."
+],
+"x": "ChancesTest, LeitorOfertaTest, MatriculaTest, ImportadorOfertaTest (PDF real).",
+"db": "9"
+},
+{
+"v": "v0.1.0-beta25",
+"d": "15/12 10:52",
+"pr": "29",
+"t": "Notas e Avaliações numa aba só",
+"a": [
+"Notas",
+"Curso",
+"Visual"
+],
+"f": [
+"Uma aba Notas com números, cards das avaliações, “E se”, regras, categorias e extras.",
+"Montador de horário com pastas por tipo e situação; cards recolhíveis salvos no aparelho."
+],
+"l": [
+"“Precisa de” na escala da avaliação pendente: um trabalho valendo 3 mostra “2,1 de 3”, não “7”. Com valores diferentes, uma conta para cada.",
+"A chance de passar continua na escala 0–10."
+],
+"x": "NecessariaNaEscalaTest e suíte completa."
+},
+{
+"v": "v0.1.0-beta26",
+"d": "15/12 12:46",
+"pr": "30",
+"t": "Sincronização automática entre aparelhos",
+"a": [
+"Sincronização",
+"Google"
+],
+"f": [
+"Com o app aberto, confere o Drive ao voltar ao app e periodicamente; envia cada mudança poucos segundos depois.",
+"Dados do outro aparelho entram sem reiniciar o app."
+],
+"l": [
+"Envio 3 s após a última edição (junta edições seguidas).",
+"“Mudou aqui” compara o conteúdo (SHA-256 das tabelas), não um contador: gravar o mesmo valor não gera conflito falso.",
+"Aplicação ao vivo: copia as tabelas numa transação e as telas se atualizam sozinhas."
+],
+"x": "Teste Robolectric de aplicação ao vivo."
+},
+{
+"v": "v0.1.0-beta27",
+"d": "15/12 22:12",
+"pr": "31",
+"t": "Sincronização: identidade pelo conteúdo",
+"a": [
+"Sincronização"
+],
+"f": [
+"Ajustes mostra a conta Google e a hora da cópia do Drive.",
+"Botões “Este está errado: trazer do Drive” e “Este está certo: enviar”."
+],
+"l": [
+"Cópia do Drive identificada por arquivo + md5, não só pelo número de versão (que podia coincidir).",
+"Conflito sem perguntar: vale a mudança mais recente; a outra fica guardada no aparelho.",
+"Guarda uma cópia antes de baixar."
+],
+"x": "DecisaoSyncTest atualizado."
+},
+{
+"v": "v1.0.0",
+"d": "17/12 09:39",
+"st": 1,
+"pr": "32",
+"t": "Versão 1.0: anexos, formatura, agenda de estudo, busca",
+"a": [
+"Anexos",
+"Curso",
+"Notas",
+"Widget",
+"Sincronização",
+"Visual"
+],
+"f": [
+"Anexos globais ligados a matéria e aula, com vários arquivos rotulados, sincronizados pelo Drive.",
+"Matrícula › Formatura: simula os semestres até a formatura.",
+"Montagens de horário A e B com “Comparar”.",
+"Agenda de estudo automática com lembrete de manhã.",
+"Avisos de semana de provas e resumo do domingo; busca global; tela “Lançar notas”.",
+"Widget com botões Faltei e Nota; card “Hoje” no painel; gráfico da evolução do CR.",
+"Versões anteriores da sincronização guardadas, com opção de voltar."
+],
+"l": [
+"Anexo novo aponta para a aula de hoje da matéria, ou para a última que passou.",
+"Formatura: a cada semestre entram as obrigatórias liberadas, do período mais baixo ao mais alto, até o limite de horas (padrão 450 h); o espaço que sobra vai para os 240 h de optativas. Supõe oferta todo semestre; máximo de 15 semestres.",
+"Agenda de estudo: prova 6 h, outras 3 h, vezes (0,75 + dificuldade); janela de 7 dias para prova e 4 para o resto; cada hora vai para o dia mais livre, sem passar do limite diário.",
+"Plano de ensino passa a ler as datas do cronograma."
+],
+"x": "PlanoFormatura, AgendaEstudo, avisos, Busca, datas do plano, aula do anexo e migração 9→10.",
+"db": "10"
+},
+{
+"v": "v1.0.1",
+"d": "17/12 16:09",
+"st": 1,
+"pr": "33",
+"t": "Atualização automática pelo próprio app",
+"a": [
+"Base"
+],
+"f": [
+"Ao abrir, o app avisa quando há versão nova, mostra as notas, baixa o APK e abre o instalador."
+],
+"l": [
+"Consulta a última release pública do repositório do site (o código continua privado; só o APK é espelhado).",
+"Comparação de versões própria; versão de depuração não procura atualização.",
+"O Android sempre pede um toque em Instalar."
+],
+"x": "VersaoTest."
+},
+{
+"v": "v1.0.2",
+"d": "17/12 21:57",
+"st": 1,
+"pr": "34",
+"t": "Avaliações em cards, botão Mais, presença só com faltas e anexos por tema da aula",
+"a": [
+"Notas",
+"Faltas",
+"Matrícula",
+"Anexos"
+],
+"f": [
+"Notas da matéria: cada avaliação tem seu card com nome, tipo, nota, data (hoje, em N dias) e conteúdo recolhido que abre com um toque; o conteúdo pode ser editado.",
+"Na aba Notas ficam só as avaliações e os pontos extras; resumo da média, simulação \"E se…\", regras do plano e categorias foram para o botão \"Mais\" (canto inferior esquerdo).",
+"Presença: só as faltas ficam à vista; as aulas sem falta ficam recolhidas e é lá que se marca uma falta nova.",
+"Anexos: calendário da matéria por tópico do plano de ensino, com as aulas de cada tema e os anexos de cada dia; dá para anexar em qualquer aula ou tema.",
+"Matrícula: períodos das obrigatórias recolhíveis (lembra a escolha) e cards das optativas com a mesma altura."
+],
+"l": [
+"O plano de ensino não traz datas por tópico: o tema de cada aula é estimado pelas horas de cada tópico, esticadas ou encolhidas para caber nas aulas que acontecem (canceladas não contam).",
+"Ao salvar uma avaliação com data nova, a agenda do celular e o widget são refeitos na hora.",
+"Releases antigas passam a ser apagadas a cada versão nova; o histórico fica nesta página."
+],
+"x": "TemasDasAulasTest (6 testes)."
+}
+]
+}
