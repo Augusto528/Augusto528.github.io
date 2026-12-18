@@ -1,6 +1,6 @@
 name: Publicar APK do app
 
-# O código do app UFES é privado; só o APK de cada versão estável vem para cá, onde o app
+# O APK de cada versão estável vem para cá, onde o app
 # procura atualizações (releases/latest). Basta enviar apk/ufes-vX.Y.Z.apk e apk/NOTAS.md:
 # este workflow cria a release, garante a versão em versoes.json e tira o APK da pasta.
 on:
