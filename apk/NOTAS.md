@@ -1,7 +1,5 @@
-Novidades desta versão (Windows):
-- Corrigido: ao importar o backup do celular, o app não zera mais os dados ao trocar de aba, e criar semestre volta a funcionar.
-- Corrigido: sincronizar com o Google Drive não dá mais erro de arquivo em uso.
-- Windows com a cara do celular: nova navegação, Matérias, Faltas, Hoje, estudo, anexos, simulador, categorias de nota, desempenho, meta de CR e boletim em PDF.
-- Ícone do brasão da UFES no instalador, na janela e na bandeja.
-- Celular: sem mudanças desta vez (mesmo código da 1.1.4).
-Instalador: ufes-v1.1.5-D.msi.
+Novidades desta versão (correção de bugs):
+- Dados de versões antigas não derrubam mais o app: o backup do Drive é convertido antes de trocar o banco, e um banco que não abre é guardado e o app começa vazio, com aviso.
+- Ao entrar no Google Drive pela primeira vez, o app pergunta qual cópia vale (a do aparelho ou a do Drive). Quem já tem dados pula as boas-vindas.
+- Matrícula: leitura do PDF "Oferta de Disciplinas por Curso" do Portal do Aluno (um ou vários cursos), mantendo o formato antigo.
+- Windows: visual da barra lateral e dos atalhos mais polido. Instalador: ufes-v1.1.6-D.msi.
