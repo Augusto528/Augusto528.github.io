@@ -1,5 +1,3 @@
-Novidades desta versão (correção de bugs):
-- Dados de versões antigas não derrubam mais o app: o backup do Drive é convertido antes de trocar o banco, e um banco que não abre é guardado e o app começa vazio, com aviso.
-- Ao entrar no Google Drive pela primeira vez, o app pergunta qual cópia vale (a do aparelho ou a do Drive). Quem já tem dados pula as boas-vindas.
-- Matrícula: leitura do PDF "Oferta de Disciplinas por Curso" do Portal do Aluno (um ou vários cursos), mantendo o formato antigo.
-- Windows: visual da barra lateral e dos atalhos mais polido. Instalador: ufes-v1.1.6-D.msi.
+Novidades desta versão (correção de bug):
+- Corrigido o travamento ao tocar em "Já uso em outro aparelho" (e nos botões de conectar o Google Drive) em alguns aparelhos, como o Galaxy A30s com Android 11. Se o login não puder abrir, o app mostra um erro em vez de fechar.
+- Windows: instalador ufes-v1.1.7-D.msi (sem mudanças além da numeração).
