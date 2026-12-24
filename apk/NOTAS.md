@@ -1,8 +1,4 @@
-Novidades desta versão (visual novo, no celular e no Windows):
-- Visual novo no app inteiro: cores, letras, cards e botões, nos temas claro e escuro.
-- Navegação: a barra tem Matérias, Faltas, Planejar, Calendários e Mais, que abre todas as abas. No Windows, todas ficam na barra lateral.
-- Matérias: números do semestre no topo, quanto falta tirar e quanto ainda pode faltar em cada matéria. Avisos, próximas aulas e provas agora ficam no sininho.
-- Faltas: botão "Faltei hoje" e calendário do mês com os dias de falta e os dias sem aula.
-- Planejar (antes Matrícula): Horário, Formatura, Obrigatórias e Optativas.
-- A aba Curso virou Calendários, Carga horária, Atividades, Simular e Desempenho. Exportar foi para Ajustes.
-- Windows: ganhou Formatura, Obrigatórias, Optativas, o plano da próxima matrícula e a tela completa da matéria, que antes só o celular tinha. Instalador: ufes-v1.2.0-D.msi.
+Novidades desta versão:
+- Windows: o app agora se atualiza sozinho, como no celular. Ao abrir, ele procura versão nova; é só clicar em "Atualizar" que ele baixa, instala e abre de novo.
+- Windows: quem está na 1.2.0 ou anterior precisa instalar esta versão à mão uma última vez. Instalador: ufes-v1.2.1-D.msi.
+- Celular: nada muda nesta versão.
