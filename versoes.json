@@ -1,5 +1,5 @@
 {
-"atualizado": "23/12/2026",
+"atualizado": "24/12/2026",
 "prs": 38,
 "testes": 166,
 "linhas": "~11,6 mil",
@@ -939,6 +939,23 @@
 "Windows: ao ligar o primeiro widget, o app passa a abrir junto com o Windows, só na bandeja. Dá para desligar na mesma tela.",
 "Windows: abrir o app de novo mostra a janela que já está aberta, em vez de abrir outra.",
 "Quem já tem a 1.2.1 no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.3.0-D.msi."
+],
+"l": [],
+"x": ""
+},
+{
+"v": "v1.3.1-A",
+"d": "24/12 20:58",
+"st": 1,
+"pr": "36",
+"t": "O PC abre cópias antigas do Drive",
+"a": [
+"Windows"
+],
+"f": [
+"Windows: corrigida a sincronização que parava com o erro \"A migration from 8 to 10 was required but not found\". O app do PC agora abre cópias do Drive e backups gravados por versões antigas do app do celular.",
+"Celular: sem mudanças em relação à 1.3.0.",
+"Quem já tem a 1.2.1 ou a 1.3.0 no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.3.1-D.msi."
 ],
 "l": [],
 "x": ""
