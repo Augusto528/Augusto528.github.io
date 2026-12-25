@@ -1,6 +1,6 @@
 {
 "atualizado": "24/12/2026",
-"prs": 38,
+"prs": 41,
 "testes": 166,
 "linhas": "~11,6 mil",
 "banco": [
@@ -53,6 +53,11 @@
 "10",
 "v1.0.0",
 "Anexos globais com vários arquivos"
+],
+[
+"11",
+"v1.4.0",
+"Professores"
 ]
 ],
 "versoes": [
@@ -995,6 +1000,30 @@
 "Quem já tem a 1.2.1 ou mais nova no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.3.3-D.msi."
 ],
 "l": [],
+"x": ""
+},
+{
+"v": "v1.4.0-A",
+"d": "24/12 22:42",
+"st": 1,
+"pr": "39, 40, 41",
+"t": "Avaliações em pastas, ordem das matérias e aba Professores",
+"a": [
+"Notas",
+"Início",
+"Windows"
+],
+"f": [
+"Atualize o celular e o computador juntos: um aparelho na versão antiga não abre os dados sincronizados pela nova.",
+"Celular e Windows: as avaliações de cada matéria ficam em pastas que abrem e fecham, por categoria ou por tipo. Para editar uma, abra a linha dela e toque em \"Editar avaliação\".",
+"Celular e Windows: aba nova Professores, com os contatos organizados por semestre, A–Z, departamento ou matéria. No celular ela fica em \"Mais\".",
+"Celular e Windows: as matérias da página inicial podem ser ordenadas por mais urgente, nota ou A–Z.",
+"Windows: os cartões das matérias usam a largura toda da janela e têm todos o mesmo tamanho.",
+"Quem já tem a 1.2.1 ou mais nova no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.4.0-D.msi."
+],
+"l": [
+"A nota de cada categoria usa a mesma conta que entra na média, com pontos extras, descarte e substitutiva."
+],
 "x": ""
 }
 ]
