@@ -1,5 +1,5 @@
 {
-"atualizado": "24/12/2026",
+"atualizado": "25/12/2026",
 "prs": 42,
 "testes": 166,
 "linhas": "~11,6 mil",
@@ -1040,6 +1040,24 @@
 "Celular e Windows: botão \"Procurar atualizações\" nos Ajustes. Ele procura na hora e diz se há versão nova, se você já está na mais recente ou se faltou internet.",
 "Vindo da 1.3.3 ou anterior, atualize o celular e o computador juntos: um aparelho na versão antiga não abre os dados sincronizados pela nova.",
 "Quem já tem a 1.2.1 ou mais nova no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.4.1-D.msi."
+],
+"l": [],
+"x": ""
+},
+{
+"v": "v1.4.2-A",
+"d": "25/12 00:52",
+"st": 1,
+"pr": "43",
+"t": "Tela cheia de verdade no PC",
+"a": [
+"Windows"
+],
+"f": [
+"Windows: corrigida a tela cheia do F11. O app cobre o monitor inteiro, sem a barra do topo nem as bordas; F11 de novo volta a janela para como estava.",
+"Celular: sem mudanças em relação à 1.4.1.",
+"Vindo da 1.3.3 ou anterior, atualize o celular e o computador juntos: um aparelho na versão antiga não abre os dados sincronizados pela nova.",
+"Quem já tem a 1.2.1 ou mais nova no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.4.2-D.msi."
 ],
 "l": [],
 "x": ""
