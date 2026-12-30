@@ -1,0 +1,15 @@
+name: Validar calendário
+
+on:
+  pull_request:
+    paths: ["calendario.json", "scripts/validar_calendario.py"]
+  push:
+    branches: [main]
+    paths: ["calendario.json"]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validar_calendario.py
