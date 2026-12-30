@@ -32,3 +32,12 @@ Cada disciplina: `codigo`, `nome`, `creditos`, `ch` (carga horária), `periodo` 
 ## Correções ("Algo errado aqui?")
 
 O botão no app abre uma issue com o formulário de correção já preenchido. O revisor do curso confere com o PPC, corrige o arquivo num PR e, ao juntar, atualiza `conferidoEm`. No app, a pessoa recebe a correção em Ajustes › Seu curso › Buscar correções do curso.
+
+## Calendário acadêmico (`../calendario.json`)
+
+O app baixa `calendario.json` (no máximo uma vez por dia) e guarda uma cópia; sem internet usa a cópia, e sem ela as datas que vêm no app. Para a UFES mudar uma data, basta um PR editando este arquivo, sem versão nova do app. Só vale o que está em documento oficial da UFES (`fonte`).
+
+- `formato`: 1. `atualizado`: data da última edição.
+- `semestres`: `nome` ("2027/1"), `inicio`, `fim` (AAAA-MM-DD).
+- `eventos`: `inicio`, `fim` (opcional, igual ao início), `nome`, `tipo` (`SEMESTRE`, `PRAZO`, `PROVAS`, `FERIADO` ou `RECESSO`) e `fonte`. Prazos com "matrícula" ou "trancamento" no nome geram avisos na tela inicial.
+- O workflow "Validar calendário" confere o arquivo no PR. Se mudar as datas embutidas no app, atualize também `app/src/test/resources/calendario.json` do app (o teste compara).
