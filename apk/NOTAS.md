@@ -1,4 +1,6 @@
 Novidades desta versão:
-- Faltas: matéria sem carga horária (limite de faltas 0) não aparece mais como reprovada por falta ao registrar a primeira falta.
-- Editar matéria: tela refeita no visual novo, em cartões agrupados e com interruptores, no celular e no Windows.
-- Quem já tem a 1.2.1 ou mais nova no Windows recebe o aviso de atualização no app. Instalador: ufes-v1.4.3-D.msi.
+- Avisos no sininho: Drive sem sincronizar há 3 dias ou mais e prazos de matrícula e trancamento.
+- Calendário acadêmico atualizado pelo site (com cópia local e datas embutidas como reserva).
+- Boletim da matéria em PDF (menu ⋮ da matéria).
+- Meta de CR por semestre na tela Desempenho (celular).
+- Windows: pergunta qual cópia do Drive vale no primeiro contato e o atualizador só instala .msi com SHA-256. Instalador: ufes-v1.4.4-D.msi.
