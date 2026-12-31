@@ -25,6 +25,9 @@ for c in indice["cursos"]:
                 if r not in nomes: erros.append(f"{nome}: {x['nome']}: requisito '{r}' não é o nome de nenhuma disciplina")
             for s in x.get("linhas", []):
                 if s not in d.get("linhas", {}): erros.append(f"{nome}: {x['nome']}: linha '{s}' não está em linhas")
+        for x in disc:
+            if x.get("origem") not in (None, "adicionada", "editada"): erros.append(f"{nome}: {x['nome']}: origem inválida")
+            if x.get("origem") == "editada" and not isinstance(x.get("original"), dict): erros.append(f"{nome}: {x['nome']}: editada sem original")
         for t in d.get("complementares", []):
             if t.get("eixo") not in ("ENSINO", "PESQUISA", "EXTENSAO", "OUTROS"): erros.append(f"{nome}: eixo inválido em {t.get('codigo')}")
 print("\n".join(erros) or "Cursos ok.")

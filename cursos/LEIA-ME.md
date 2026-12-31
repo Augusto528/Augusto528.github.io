@@ -23,6 +23,14 @@ O app baixa daqui só o arquivo do curso que a pessoa escolhe. Um arquivo por cu
 
 Cada disciplina: `codigo`, `nome`, `creditos`, `ch` (carga horária), `periodo` (0 para optativa), `optativa`, `linhas` (siglas), `pre` (pré-requisitos, pelo **nome exato** de outra disciplina do arquivo) e `co` (co-requisitos, idem).
 
+## Central de dados (`../central.html`)
+
+Página para editar cursos e calendário sem mexer no JSON: formulários com exemplos do próprio curso, validação igual à do CI e botão que abre o PR (precisa de um token do GitHub colado na página, que fica só na aba). O que veio do PPC fica separado do que foi mexido depois, por curso, com estes campos extras (o app ignora):
+
+- `origem` em disciplina/atividade: ausente = veio do PPC; `"adicionada"` = acrescentada depois; `"editada"` = alterada depois, com `original` guardando os valores do PPC.
+- `removidas` (`disciplinas`, `complementares`): itens do PPC apagados depois, com os valores originais (dá para restaurar).
+- Voltar uma edição ao valor do PPC tira a marca `editada` sozinho.
+
 ## Adicionar um curso
 
 1. Copie um arquivo existente, troque os dados pelos do PPC e salve como `<curso>-<ppc>.json`.

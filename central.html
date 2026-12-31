@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de dados — app UFES</title><link rel="stylesheet" href="estilo.css">
+<style>
+*{box-sizing:border-box}body{max-width:1100px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;position:sticky;top:0;background:#101512;padding:8px 0;z-index:2}
+button,select,input,textarea{font:inherit;background:#1a221d;color:inherit;border:1px solid #33423a;border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button.on,button.pri{background:#2fd46b;color:#07130b;border-color:#2fd46b}button.perigo{border-color:#d4543a;color:#ff9b87}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #26332b;vertical-align:top}
+.tag{font-size:.75rem;padding:1px 7px;border-radius:9px;background:#26332b}.tag.add{background:#14532d}.tag.ed{background:#6b4e00}.tag.rem{background:#6b1f14}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block;font-size:.85rem;color:#a9b5ae}label input,label select,label textarea{display:block;width:100%;margin-top:3px;color:#e6ece8}
+.dica{font-size:.78rem;color:#7f8d85;margin-top:2px}
+dialog{background:#101512;color:#e6ece8;border:1px solid #33423a;border-radius:10px;max-width:640px;width:94vw}
+dialog::backdrop{background:#000a}
+.erro{color:#ff9b87}.ok{color:#2fd46b}
+details{margin:14px 0}summary{cursor:pointer;font-weight:700}
+.linha{display:flex;gap:8px;align-items:end;margin:6px 0;flex-wrap:wrap}
+.tabela{overflow-x:auto}
+</style></head><body>
+<h1>Central de dados</h1>
+<p><small>Edita os dados que o app baixa deste site (<code>cursos/</code> e <code>calendario.json</code>). O que veio do PPC fica separado do que foi adicionado ou editado depois, curso por curso. Nada é publicado até você enviar um PR. <a href="index.html">Voltar ao site</a></small></p>
+<nav id="nav"></nav>
+<main id="tela">Carregando…</main>
+<dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script>
+const REPO="augusto528/augusto528.github.io",BASE="main";
+const E={}; // estado
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hoje=()=>new Date().toISOString().slice(0,10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const CAMPOS_D=["codigo","nome","creditos","ch","periodo","optativa","linhas","pre","co"];
+const EIXOS=["ENSINO","PESQUISA","EXTENSAO","OUTROS"],TIPOS=["SEMESTRE","PRAZO","PROVAS","FERIADO","RECESSO"];
+const CHAVES={disciplinas:["codigo","nome","creditos","ch","periodo","optativa","linhas","pre","co"],complementares:["codigo","nome","ch","eixo"]};
+let aba="geral",arq=null,filtro="";
+
+/* ---------- serialização (mesmo estilo dos arquivos do repositório) ---------- */
+function compacto(v){
+  if(Array.isArray(v))return"["+v.map(compacto).join(", ")+"]";
+  if(v&&typeof v==="object")return"{"+Object.entries(v).map(([k,x])=>JSON.stringify(k)+": "+compacto(x)).join(", ")+"}";
+  return JSON.stringify(v);
+}
+function linhas(a,ind,fim=ind.slice(1)){return a.length?"[\n"+a.map(x=>ind+compacto(x)).join(",\n")+"\n"+fim+"]":"[]"}
+function serCurso(d){
+  const ps=Object.entries(d).map(([k,v])=>{
+    let s;
+    if(["disciplinas","complementares"].includes(k))s=linhas(v," ".repeat(2));
+    else if(k==="removidas")s="{\n"+Object.entries(v).map(([k2,v2])=>'  '+JSON.stringify(k2)+": "+linhas(v2,"   ")).join(",\n")+"\n }";
+    else s=JSON.stringify(v,null,1).replace(/\n/g,"\n ");
+    return " "+JSON.stringify(k)+": "+s;
+  });
+  return"{\n"+ps.join(",\n")+"\n}\n";
+}
+function serCal(d){
+  const ps=Object.entries(d).map(([k,v])=>"  "+JSON.stringify(k)+": "+(Array.isArray(v)?linhas(v,"    ","  "):JSON.stringify(v)));
+  return"{\n"+ps.join(",\n")+"\n}\n";
+}
+function serIndice(d){
+  return'{\n "formato": '+d.formato+',\n "cursos": [\n'+d.cursos.map(c=>
+    '  {"id": '+JSON.stringify(c.id)+', "curso": '+JSON.stringify(c.curso)+', "campus": '+JSON.stringify(c.campus)+', "ppcs": [\n'+
+    c.ppcs.map(p=>'   '+compacto(p)).join(",\n")+"\n  ]}").join(",\n")+"\n ]\n}\n";
+}
+const ARQS=()=>[["cursos/index.json",E.indice,serIndice],["calendario.json",E.cal,serCal],...Object.entries(E.cursos).map(([a,d])=>["cursos/"+a,d,serCurso])];
+const mudados=()=>ARQS().filter(([a,d,s])=>s(d)!==E.orig[a]).map(([a,d,s])=>({a,txt:s(d)}));
+
+/* ---------- carga ---------- */
+async function carregar(){
+  const j=async u=>{const r=await fetch(u+"?v="+Date.now());if(!r.ok)throw Error(u+": "+r.status);return r.text()};
+  const ti=await j("cursos/index.json"),tc=await j("calendario.json");
+  E.orig={"cursos/index.json":ti,"calendario.json":tc};E.indice=JSON.parse(ti);E.cal=JSON.parse(tc);E.cursos={};
+  const arqs=E.indice.cursos.flatMap(c=>c.ppcs.map(p=>p.arquivo));
+  await Promise.all(arqs.map(async a=>{const t=await j("cursos/"+a);E.orig["cursos/"+a]=t;E.cursos[a]=JSON.parse(t)}));
+  const rasc=localStorage.getItem("central-rascunho");
+  if(rasc&&confirm("Há alterações não enviadas guardadas neste navegador. Restaurar?")){
+    const r=JSON.parse(rasc);if(r.indice)E.indice=r.indice;if(r.cal)E.cal=r.cal;
+    for(const a in r.cursos)E.cursos[a]=r.cursos[a];
+    for(const a in r.novos)E.orig["cursos/"+a]=E.orig["cursos/"+a]??"";
+  }
+  arq=arqs[0];
+}
+function guardar(){
+  const m=mudados();if(!m.length){localStorage.removeItem("central-rascunho");return}
+  const r={indice:E.indice,cal:E.cal,cursos:{},novos:{}};
+  for(const {a} of m)if(a.startsWith("cursos/")&&a!=="cursos/index.json"){const n=a.slice(7);r.cursos[n]=E.cursos[n];if(!E.orig[a])r.novos[n]=1}
+  localStorage.setItem("central-rascunho",JSON.stringify(r));
+}
+
+/* ---------- validação (espelha scripts/validar_cursos.py) ---------- */
+function validar(a,d){
+  const er=[],aviso=[],nome=a,disc=d.disciplinas||[],nomes=disc.map(x=>x.nome);
+  for(const c of["id","curso","ppc","horas","disciplinas"])if(!(c in d))er.push(`${nome}: falta o campo ${c}`);
+  if(d.id!==a.replace(/\.json$/,""))er.push(`${nome}: id deve ser ${a.replace(/\.json$/,"")}`);
+  new Set(nomes.filter((n,i)=>nomes.indexOf(n)!==i)).forEach(n=>er.push(`${nome}: disciplina repetida: ${n}`));
+  const cods=disc.map(x=>x.codigo).filter(Boolean);
+  new Set(cods.filter((n,i)=>cods.indexOf(n)!==i)).forEach(n=>er.push(`${nome}: código repetido: ${n}`));
+  for(const x of disc){
+    if(!Number.isInteger(x.ch)||x.ch<=0)er.push(`${nome}: ${x.nome}: ch inválida`);
+    for(const r of[...(x.pre||[]),...(x.co||[])])if(!nomes.includes(r))er.push(`${nome}: ${x.nome}: requisito '${r}' não é o nome de nenhuma disciplina`);
+    for(const s of x.linhas||[])if(!(s in(d.linhas||{})))er.push(`${nome}: ${x.nome}: linha '${s}' não está em linhas`);
+    if(x.origem==="editada"&&!x.original)er.push(`${nome}: ${x.nome}: editada sem original`);
+  }
+  for(const t of d.complementares||[])if(!EIXOS.includes(t.eixo))er.push(`${nome}: eixo inválido em ${t.codigo}`);
+  if(!disc.length)aviso.push(`${nome}: sem disciplinas (o app não abre curso vazio)`);
+  return{er,aviso};
+}
+function validarCal(){
+  const er=[],c=E.cal;if(!c.eventos.length)er.push("calendário sem eventos");
+  for(const e of c.eventos){
+    if(!(e.inicio<=(e.fim||e.inicio)))er.push(`${e.nome}: fim antes do início`);
+    if(!TIPOS.includes(e.tipo))er.push(`${e.nome}: tipo inválido`);
+    if(!e.fonte)er.push(`${e.nome}: falta a fonte (documento oficial da UFES)`);
+  }
+  for(const s of c.semestres)if(s.fim<s.inicio)er.push(`semestre ${s.nome}: fim antes do início`);
+  return er;
+}
+
+/* ---------- utilidades do curso ---------- */
+const snap=(x,ch)=>Object.fromEntries(ch.map(k=>[k,clone(x[k]??(k==="linhas"||k==="pre"||k==="co"?[]:""))]));
+const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function forma(cods){ // padrão de escrita mais comum no curso: letras->A, números->0
+  const f={};for(const c of cods){const s=c.replace(/[A-Za-zÀ-ÿ]/g,"A").replace(/\d/g,"0");f[s]=(f[s]||0)+1}
+  return Object.entries(f).sort((a,b)=>b[1]-a[1])[0]?.[0]||"";
+}
+function exemplos(d){
+  const disc=d.disciplinas.filter(x=>!x.origem),x=disc.find(y=>y.codigo&&y.periodo>0)||disc[0]||{};
+  return{codigo:x.codigo||"",nome:x.nome||"",forma:forma(d.disciplinas.map(y=>y.codigo).filter(Boolean)),
+    comp:(d.complementares||[]).find(t=>!t.origem)||{}};
+}
+function grupos(d,lista){
+  const l=d[lista]||[];
+  return{ppc:l.filter(x=>!x.origem),ed:l.filter(x=>x.origem==="editada"),add:l.filter(x=>x.origem==="adicionada"),rem:(d.removidas?.[lista])||[]};
+}
+function aplicarEdicao(d,lista,alvo,novo){ // alvo = objeto existente ou null (adicionar)
+  const ch=CHAVES[lista],l=d[lista]||(d[lista]=[]);
+  if(!alvo){l.push({...novo,origem:"adicionada"});return}
+  const antes=snap(alvo,ch),orig=alvo.original||(alvo.origem?null:antes);
+  const base=alvo.origem==="adicionada";
+  for(const k of Object.keys(alvo))delete alvo[k];
+  Object.assign(alvo,novo);
+  if(base){alvo.origem="adicionada";return}
+  if(igual(novo,orig)){return} // voltou ao que o PPC diz
+  alvo.origem="editada";alvo.original=orig;
+}
+function remover(d,lista,alvo){
+  const l=d[lista],i=l.indexOf(alvo);l.splice(i,1);
+  if(alvo.origem==="adicionada")return;
+  const orig=alvo.original||snap(alvo,CHAVES[lista]);
+  ((d.removidas??={})[lista]??=[]).push(orig);
+}
+function restaurar(d,lista,i){
+  const r=d.removidas[lista].splice(i,1)[0];d[lista].push(r);
+  if(!d.removidas.disciplinas?.length&&!d.removidas.complementares?.length)delete d.removidas;
+  else{for(const k of Object.keys(d.removidas))if(!d.removidas[k].length)delete d.removidas[k]}
+}
+
+/* ---------- telas ---------- */
+function nav(){
+  const n=mudados().length;
+  $("#nav").innerHTML=[["geral","Visão geral"],["curso","Curso"],["cal","Calendário"],["enviar","Enviar"+(n?` (${n})`:"")]]
+    .map(([k,t])=>`<button class="${aba===k?"on":""}" onclick="ir('${k}')">${t}</button>`).join("");
+}
+function ir(a,f){aba=a;if(f)arq=f;desenhar()}
+function desenhar(){guardar();nav();$("#tela").innerHTML=({geral:telaGeral,curso:telaCurso,cal:telaCal,enviar:telaEnviar})[aba]()}
+
+function contagem(d){
+  const g=grupos(d,"disciplinas"),c=grupos(d,"complementares");
+  return{n:d.disciplinas.length,add:g.add.length+c.add.length,ed:g.ed.length+c.ed.length,rem:g.rem.length+c.rem.length};
+}
+function telaGeral(){
+  const linhas=E.indice.cursos.flatMap(c=>c.ppcs.map(p=>{
+    const d=E.cursos[p.arquivo],k=contagem(d),m=mudados().some(x=>x.a==="cursos/"+p.arquivo);
+    return`<tr><td>${esc(c.curso)}<br><small>${esc(c.campus)}</small></td><td>${esc(d.ppc)}</td><td>${k.n}</td>
+      <td>${k.add?`<span class="tag add">+${k.add}</span>`:""} ${k.ed?`<span class="tag ed">${k.ed} editadas</span>`:""} ${k.rem?`<span class="tag rem">−${k.rem}</span>`:""}</td>
+      <td>${d.conferidoEm?esc(d.conferidoEm)+(d.revisor?" · "+esc(d.revisor):""):"<span class=erro>não conferido</span>"}</td>
+      <td>${m?"● alterado":""}</td><td><button onclick="ir('curso','${p.arquivo}')">Abrir</button></td></tr>`}));
+  const pend=E.indice.cursos.flatMap(c=>c.ppcs).filter(p=>!E.cursos[p.arquivo].conferidoEm).length;
+  return`<p>${linhas.length} cursos/PPCs · <b>${pend}</b> ainda sem conferência de aluno (verificação). Abra um curso para conferir e marcar a data.</p>
+  <p><button onclick="novoCurso()">+ Novo curso ou PPC</button></p>
+  <div class="tabela"><table><tr><th>Curso</th><th>PPC</th><th>Disc.</th><th>Depois do PPC</th><th>Conferido em</th><th></th><th></th></tr>${linhas.join("")}</table></div>`;
+}
+
+function opcoesCurso(){
+  return E.indice.cursos.map(c=>c.ppcs.map(p=>`<option value="${p.arquivo}" ${p.arquivo===arq?"selected":""}>${esc(c.curso)} — PPC ${esc(p.ppc)}</option>`).join("")).join("");
+}
+function campo(id,rot,v,{tipo="text",ph="",dica=""}={}){
+  return`<label>${rot}<input id="${id}" type="${tipo}" value="${esc(v)}" placeholder="${esc(ph)}">${dica?`<div class="dica">${dica}</div>`:""}</label>`;
+}
+function telaCurso(){
+  const d=E.cursos[arq],ex=exemplos(d),h=d.horas||{},s=d.semestres||{};
+  const v=validar(arq,d);
+  const tab=(lista,cols)=>{
+    const g=grupos(d,lista),sec=(tit,cls,arr,acoes)=>`<details ${cls!=="ppc"||!arr.length||arr.length<12?"open":""}><summary>${tit} (${arr.length})</summary>
+      <div class="tabela"><table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}<th></th></tr>${arr.filter(x=>!filtro||JSON.stringify(x).toLowerCase().includes(filtro)).map(x=>
+      `<tr>${cols.map(c=>`<td>${c[1](x)}</td>`).join("")}<td style="white-space:nowrap">${acoes(x,arr)}</td></tr>`).join("")||"<tr><td colspan=9><small>nenhuma</small></td></tr>"}</table></div></details>`;
+    const bot=(x)=>`<button onclick="editar('${lista}',${d[lista].indexOf(x)})">Editar</button> <button class="perigo" onclick="apagar('${lista}',${d[lista].indexOf(x)})">Apagar</button>`;
+    const orig=x=>x.original?`<br><small>PPC: ${esc(cols.map(c=>c[2]?.(x.original)).filter(Boolean).join(" · "))}</small>`:"";
+    return sec("Do PPC","ppc",g.ppc,bot)
+      +sec('<span class="tag ed">editadas depois</span>',"ed",g.ed,x=>bot(x)+orig(x))
+      +sec('<span class="tag add">adicionadas depois</span>',"add",g.add,bot)
+      +sec('<span class="tag rem">removidas do PPC</span>',"rem",g.rem,(x,arr)=>`<button onclick="rest('${lista}',${arr.indexOf(x)})">Restaurar</button>`);
+  };
+  return`<div class="linha"><label style="flex:1">Curso / PPC<select id="sel" onchange="arq=this.value;desenhar()">${opcoesCurso()}</select></label>
+    <button onclick="novoCurso()">+ Novo curso/PPC</button></div>
+  ${v.er.length?`<p class="erro">${v.er.map(esc).join("<br>")}</p>`:`<p class="ok">Sem erros de validação.</p>`}${v.aviso.map(a=>`<p class="erro">${esc(a)}</p>`).join("")}
+  <h2>Dados gerais e verificação</h2>
+  <div class="grade">
+    ${campo("g-curso","Nome do curso",d.curso,{ph:"Engenharia Elétrica"})}${campo("g-campus","Campus",d.campus,{ph:"Goiabeiras (Vitória)"})}
+    ${campo("g-ppc","Ano do PPC",d.ppc,{ph:"2022"})}${campo("g-fonte","Fonte (link oficial do PPC)",d.fonte,{ph:"https://…ufes.br/….pdf",dica:"Só documentos oficiais da UFES."})}
+    ${campo("g-rev","Revisor (aluno que confere)",d.revisor,{ph:"nome ou login do GitHub"})}
+    <label>Conferido em<div style="display:flex;gap:6px"><input id="g-conf" type="date" value="${esc(d.conferidoEm)}"><button type="button" onclick="$('#g-conf').value=hoje()">Hoje</button></div><div class="dica">Data da última conferência com o PPC. Vazio = não conferido.</div></label>
+    ${campo("g-ho","Horas de optativas",h.optativas,{tipo:"number",ph:"240"})}${campo("g-hc","Horas complementares",h.complementares,{tipo:"number",ph:"165"})}
+    ${campo("g-hm","Máximo por eixo",h.maximoPorEixo??"",{tipo:"number",ph:"120"})}
+    ${campo("g-smin","Semestres (mínimo)",s.minimo,{tipo:"number",ph:"10"})}${campo("g-smax","Semestres (máximo)",s.maximo,{tipo:"number",ph:"15"})}
+  </div><p><button class="pri" onclick="salvarGeral()">Salvar dados gerais</button></p>
+  <h2>Linhas (ênfases das optativas)</h2>
+  <div id="linhasEd">${Object.entries(d.linhas||{}).map(([k,n],i)=>linhaLinha(k,n)).join("")}</div>
+  <p><button onclick="$('#linhasEd').insertAdjacentHTML('beforeend',linhaLinha('',''))">+ linha</button> <button class="pri" onclick="salvarLinhas()">Salvar linhas</button></p>
+  <h2>Disciplinas</h2>
+  <div class="linha"><button class="pri" onclick="editar('disciplinas',-1)">+ Nova disciplina</button>
+  <input placeholder="filtrar…" value="${esc(filtro)}" oninput="filtro=this.value.toLowerCase();clearTimeout(window.tf);window.tf=setTimeout(desenhar,300)"></div>
+  ${tab("disciplinas",[["Código",x=>esc(x.codigo),x=>x.codigo],["Nome",x=>esc(x.nome),x=>x.nome],["Per.",x=>x.periodo||"opt.",x=>x.periodo?x.periodo+"º":"opt."],["CH",x=>x.ch,x=>x.ch+"h"],["Pré",x=>esc((x.pre||[]).join(", ")),x=>(x.pre||[]).length?"pré: "+x.pre.join(", "):""]])}
+  <h2>Atividades complementares</h2>
+  <p><button class="pri" onclick="editar('complementares',-1)">+ Nova atividade</button></p>
+  ${tab("complementares",[["Código",x=>esc(x.codigo),x=>x.codigo],["Nome",x=>esc(x.nome),x=>x.nome],["CH",x=>x.ch,x=>x.ch+"h"],["Eixo",x=>x.eixo,x=>x.eixo]])}`;
+}
+const linhaLinha=(k,n)=>`<div class="linha"><label>Sigla<input class="ls" value="${esc(k)}" placeholder="CA" style="width:90px"></label><label style="flex:1">Nome<input class="ln" value="${esc(n)}" placeholder="Controle e Automação"></label><button type="button" onclick="this.parentNode.remove()">Remover</button></div>`;
+
+function salvarGeral(){
+  const d=E.cursos[arq],g=i=>$("#"+i).value.trim(),n=i=>g(i)===""?0:+g(i);
+  d.curso=g("g-curso");d.campus=g("g-campus");d.ppc=g("g-ppc");d.fonte=g("g-fonte");d.revisor=g("g-rev");d.conferidoEm=g("g-conf");
+  d.horas={optativas:n("g-ho"),complementares:n("g-hc"),...(g("g-hm")?{maximoPorEixo:n("g-hm")}:{})};
+  d.semestres={minimo:n("g-smin"),maximo:n("g-smax")};
+  // o nome/PPC também vão para o índice
+  for(const c of E.indice.cursos)for(const p of c.ppcs)if(p.arquivo===arq){p.ppc=d.ppc;c.curso=d.curso;c.campus=d.campus}
+  desenhar();
+}
+function salvarLinhas(){
+  const d=E.cursos[arq],novo={};
+  document.querySelectorAll("#linhasEd .linha").forEach(l=>{const k=l.querySelector(".ls").value.trim().toUpperCase(),n=l.querySelector(".ln").value.trim();if(k&&n)novo[k]=n});
+  d.linhas=novo;desenhar();
+}
+
+/* ---------- formulário de disciplina / atividade ---------- */
+function editar(lista,i){
+  const d=E.cursos[arq],ex=exemplos(d),x=i>=0?d[lista][i]:null,disc=lista==="disciplinas",nomes=d.disciplinas.map(y=>y.nome).filter(n=>n!==x?.nome);
+  const forma=ex.forma?`Padrão deste curso: <code>${esc(ex.forma)}</code> (ex.: ${esc(ex.codigo)}). Em MAIÚSCULAS.`:"Em MAIÚSCULAS.";
+  const multi=(id,rot,opc,sel)=>`<label>${rot}<select id="${id}" multiple size="${Math.min(6,Math.max(3,opc.length))}">${opc.map(o=>`<option ${sel.includes(o)?"selected":""}>${esc(o)}</option>`).join("")}</select><div class="dica">Ctrl/⌘ para marcar vários.</div></label>`;
+  $("#form").innerHTML=`<h2>${x?"Editar":"Nova"} ${disc?"disciplina":"atividade complementar"}</h2>
+   ${x?.origem==="editada"?`<p class="dica">Valores do PPC guardados: ${esc(JSON.stringify(x.original))}</p>`:""}
+   <div class="grade">
+   ${campo("f-codigo","Código",x?.codigo,{ph:disc?ex.codigo:(ex.comp.codigo||"ATV03056"),dica:disc?forma:"Código da tabela de atividades do PPC."})}
+   ${campo("f-nome","Nome",x?.nome,{ph:disc?ex.nome:(ex.comp.nome||"Curso de atualização da área"),dica:disc?"Como no PPC (iniciais maiúsculas). É o nome exato usado nos pré-requisitos.":"Como na tabela do PPC."})}
+   ${disc?campo("f-cred","Créditos",x?.creditos,{tipo:"number",ph:"4",dica:"1 crédito = 15 h"})+campo("f-ch","Carga horária (h)",x?.ch,{tipo:"number",ph:"60"})
+     +campo("f-per","Período",x?.periodo??0,{tipo:"number",ph:"1",dica:"0 = optativa"})
+     +`<label>Optativa<select id="f-opt"><option value="0">não</option><option value="1" ${x?.optativa?"selected":""}>sim</option></select></label>`
+     :campo("f-ch","Carga horária (h)",x?.ch,{tipo:"number",ph:String(ex.comp.ch||15)})+`<label>Eixo<select id="f-eixo">${EIXOS.map(e=>`<option ${x?.eixo===e?"selected":""}>${e}</option>`).join("")}</select></label>`}
+   </div>
+   ${disc?`<div class="grade">${multi("f-linhas","Linhas",Object.keys(d.linhas||{}),x?.linhas||[])}${multi("f-pre","Pré-requisitos",nomes,x?.pre||[])}${multi("f-co","Co-requisitos",nomes,x?.co||[])}</div>`:""}
+   <p id="f-erro" class="erro"></p>
+   <div class="linha"><button type="button" class="pri" onclick="salvarItem('${lista}',${i})">Salvar</button><button type="button" onclick="$('#dlg').close()">Cancelar</button></div>`;
+  $("#dlg").showModal();
+}
+function salvarItem(lista,i){
+  const d=E.cursos[arq],x=i>=0?d[lista][i]:null,v=id=>$("#"+id).value.trim(),sel=id=>[...$("#"+id).selectedOptions].map(o=>o.value);
+  const codigo=v("f-codigo").toUpperCase().replace(/\s+/g,""),nome=v("f-nome").replace(/\s+/g," "),ch=+v("f-ch"),er=[];
+  let novo;
+  if(!nome)er.push("Falta o nome.");
+  if(!Number.isInteger(ch)||ch<=0)er.push("Carga horária deve ser um inteiro maior que 0.");
+  if(lista==="disciplinas"){
+    const per=+v("f-per")||0,opt=$("#f-opt").value==="1";
+    novo={codigo,nome,creditos:+v("f-cred")||0,ch,periodo:per,optativa:opt||per===0,linhas:sel("f-linhas"),pre:sel("f-pre"),co:sel("f-co")};
+    if(d.disciplinas.some(y=>y!==x&&y.nome===nome))er.push("Já existe disciplina com esse nome.");
+    if(codigo&&d.disciplinas.some(y=>y!==x&&y.codigo===codigo))er.push("Já existe disciplina com esse código.");
+  }else novo={codigo,nome,ch,eixo:$("#f-eixo").value};
+  if(er.length){$("#f-erro").innerHTML=er.map(esc).join("<br>");return}
+  const velho=x?.nome;
+  aplicarEdicao(d,lista,x,novo);
+  if(lista==="disciplinas"&&velho&&velho!==nome) // renomeou: atualizar quem exige essa disciplina
+    for(const y of d.disciplinas)if(y.pre?.includes(velho)||y.co?.includes(velho)){
+      const n2=snap(y,CHAVES.disciplinas);n2.pre=n2.pre.map(r=>r===velho?nome:r);n2.co=n2.co.map(r=>r===velho?nome:r);aplicarEdicao(d,lista,y,n2);
+    }
+  $("#dlg").close();desenhar();
+}
+function apagar(lista,i){
+  const d=E.cursos[arq],x=d[lista][i];
+  if(!confirm(`Apagar "${x.nome}"? ${x.origem==="adicionada"?"":"Ela vai para 'removidas do PPC' e pode ser restaurada."}`))return;
+  remover(d,lista,x);desenhar();
+}
+function rest(lista,i){restaurar(E.cursos[arq],lista,i);desenhar()}
+
+/* ---------- novo curso/PPC ---------- */
+function novoCurso(){
+  $("#form").innerHTML=`<h2>Novo curso ou PPC</h2><div class="grade">
+   ${campo("n-curso","Nome do curso","",{ph:"Engenharia Elétrica",dica:"Se o curso já existe, use exatamente o mesmo nome para acrescentar um PPC novo."})}
+   ${campo("n-campus","Campus","Goiabeiras (Vitória)",{})}${campo("n-ppc","Ano do PPC","",{ph:"2022"})}
+   ${campo("n-desde","Vale para quem entrou desde (ano)","",{tipo:"number",ph:"2022",dica:"O app escolhe o PPC pelo ano de entrada."})}
+   ${campo("n-fonte","Fonte (link oficial do PPC)","",{ph:"https://…ufes.br/….pdf"})}</div>
+   <p id="f-erro" class="erro"></p><div class="linha"><button type="button" class="pri" onclick="criarCurso()">Criar</button><button type="button" onclick="$('#dlg').close()">Cancelar</button></div>`;
+  $("#dlg").showModal();
+}
+function criarCurso(){
+  const v=id=>$("#"+id).value.trim(),curso=v("n-curso"),ppc=v("n-ppc"),desde=+v("n-desde");
+  if(!curso||!/^\d{4}$/.test(ppc)||!desde){$("#f-erro").textContent="Preencha nome, ano do PPC (4 dígitos) e o ano de entrada.";return}
+  const slug=curso.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const arquivo=`${slug}-${ppc}.json`;
+  if(E.cursos[arquivo]){$("#f-erro").textContent="Esse curso/PPC já existe.";return}
+  let c=E.indice.cursos.find(c=>c.curso===curso);
+  if(!c)E.indice.cursos.push(c={id:slug,curso,campus:v("n-campus"),ppcs:[]});
+  c.ppcs.push({ppc,arquivo,desde});c.ppcs.sort((a,b)=>a.desde-b.desde);
+  E.cursos[arquivo]={formato:1,id:arquivo.replace(/\.json$/,""),curso,campus:v("n-campus"),ppc,fonte:v("n-fonte"),revisor:"",conferidoEm:"",
+    horas:{optativas:0,complementares:0},semestres:{minimo:0,maximo:0},linhas:{},disciplinas:[],complementares:[]};
+  E.orig["cursos/"+arquivo]="";arq=arquivo;$("#dlg").close();aba="curso";desenhar();
+}
+
+/* ---------- calendário ---------- */
+function telaCal(){
+  const c=E.cal,er=validarCal(),ordem=[...c.eventos.keys()].sort((a,b)=>c.eventos[a].inicio.localeCompare(c.eventos[b].inicio));
+  return`<h2>Calendário acadêmico</h2><p><small>Todos os cursos usam o mesmo calendário. Só vale o que está em documento oficial da UFES (campo fonte). Última edição: ${esc(c.atualizado)}.</small></p>
+  ${er.length?`<p class="erro">${er.map(esc).join("<br>")}</p>`:`<p class="ok">Sem erros de validação.</p>`}
+  <h3>Semestres</h3><div class="tabela"><table><tr><th>Nome</th><th>Início</th><th>Fim</th><th></th></tr>${c.semestres.map((s,i)=>`<tr><td>${esc(s.nome)}</td><td>${s.inicio}</td><td>${s.fim}</td><td><button onclick="edSem(${i})">Editar</button> <button class="perigo" onclick="if(confirm('Apagar?')){E.cal.semestres.splice(${i},1);desenhar()}">Apagar</button></td></tr>`).join("")}</table></div>
+  <p><button class="pri" onclick="edSem(-1)">+ Semestre</button></p>
+  <h3>Eventos</h3><p><button class="pri" onclick="edEv(-1)">+ Evento</button></p>
+  <div class="tabela"><table><tr><th>Início</th><th>Fim</th><th>Nome</th><th>Tipo</th><th>Fonte</th><th></th></tr>${ordem.map(i=>{const e=c.eventos[i];return`<tr><td>${e.inicio}</td><td>${e.fim||""}</td><td>${esc(e.nome)}</td><td>${e.tipo}</td><td><small>${esc(e.fonte)}</small></td><td style="white-space:nowrap"><button onclick="edEv(${i})">Editar</button> <button class="perigo" onclick="if(confirm('Apagar?')){E.cal.eventos.splice(${i},1);desenhar()}">Apagar</button></td></tr>`}).join("")}</table></div>`;
+}
+function edSem(i){
+  const s=i>=0?E.cal.semestres[i]:{};
+  $("#form").innerHTML=`<h2>Semestre</h2><div class="grade">${campo("s-n","Nome",s.nome,{ph:"2027/1"})}${campo("s-i","Início",s.inicio,{tipo:"date"})}${campo("s-f","Fim",s.fim,{tipo:"date"})}</div>
+   <p id="f-erro" class="erro"></p><div class="linha"><button type="button" class="pri" onclick="svSem(${i})">Salvar</button><button type="button" onclick="$('#dlg').close()">Cancelar</button></div>`;$("#dlg").showModal();
+}
+function svSem(i){
+  const s={nome:$("#s-n").value.trim(),inicio:$("#s-i").value,fim:$("#s-f").value};
+  if(!s.nome||!s.inicio||!s.fim||s.fim<s.inicio){$("#f-erro").textContent="Preencha nome e datas (fim depois do início).";return}
+  i>=0?E.cal.semestres[i]=s:E.cal.semestres.push(s);E.cal.atualizado=hoje();$("#dlg").close();desenhar();
+}
+function edEv(i){
+  const e=i>=0?E.cal.eventos[i]:{};
+  $("#form").innerHTML=`<h2>Evento</h2><div class="grade">${campo("e-n","Nome",e.nome,{ph:"Último dia para trancamento de disciplina",dica:"Prazos com “matrícula” ou “trancamento” no nome geram aviso no app."})}
+   <label>Tipo<select id="e-t">${TIPOS.map(t=>`<option ${e.tipo===t?"selected":""}>${t}</option>`).join("")}</select></label>
+   ${campo("e-i","Início",e.inicio,{tipo:"date"})}${campo("e-f","Fim (opcional)",e.fim&&e.fim!==e.inicio?e.fim:"",{tipo:"date"})}
+   ${campo("e-s","Fonte (documento oficial)",e.fonte,{ph:"Res. CEPE 173/2026"})}</div>
+   <p id="f-erro" class="erro"></p><div class="linha"><button type="button" class="pri" onclick="svEv(${i})">Salvar</button><button type="button" onclick="$('#dlg').close()">Cancelar</button></div>`;$("#dlg").showModal();
+}
+function svEv(i){
+  const v=id=>$("#"+id).value.trim(),ini=v("e-i"),fim=v("e-f")||ini;
+  const e={inicio:ini,fim,nome:v("e-n"),tipo:v("e-t"),fonte:v("e-s")};
+  if(!e.nome||!ini||fim<ini||!e.fonte){$("#f-erro").textContent="Preencha nome, datas válidas e a fonte.";return}
+  i>=0?E.cal.eventos[i]=e:E.cal.eventos.push(e);E.cal.atualizado=hoje();$("#dlg").close();desenhar();
+}
+
+/* ---------- enviar ---------- */
+function problemas(){
+  const er=[];for(const [a,d] of Object.entries(E.cursos)){const v=validar(a,d);er.push(...v.er);if(mudados().some(m=>m.a==="cursos/"+a))er.push(...v.aviso)}
+  return[...er,...validarCal()];
+}
+function telaEnviar(){
+  const m=mudados(),er=problemas();
+  return`<h2>Enviar alterações</h2>
+  ${m.length?`<ul>${m.map(x=>`<li>${esc(x.a)} <button onclick="baixar('${x.a}')">Baixar</button></li>`).join("")}</ul>`:"<p>Nada alterado.</p>"}
+  ${er.length?`<p class="erro">Corrija antes de enviar:<br>${er.map(esc).join("<br>")}</p>`:""}
+  <p>Para abrir o PR direto daqui, cole um <a href="https://github.com/settings/personal-access-tokens/new">token fine-grained</a> só deste repositório com permissão <i>Contents</i> e <i>Pull requests</i> (leitura e escrita). Ele fica só nesta aba, até fechar.</p>
+  <div class="linha"><label style="flex:1">Token<input id="tok" type="password" value="${esc(sessionStorage.getItem("tok")||"")}" autocomplete="off"></label></div>
+  <div class="linha"><label style="flex:1">Descrição do PR<input id="desc" placeholder="Ex.: Conferido Eng. Elétrica com o PPC, +2 optativas"></label>
+  <button class="pri" ${m.length&&!er.length?"":"disabled"} onclick="enviar()">Abrir PR</button></div>
+  <p id="res"></p>
+  <p><button class="perigo" onclick="if(confirm('Descartar todas as alterações não enviadas?')){localStorage.removeItem('central-rascunho');location.reload()}">Descartar alterações</button></p>`;
+}
+function baixar(a){
+  const x=mudados().find(m=>m.a===a),l=document.createElement("a");
+  l.href=URL.createObjectURL(new Blob([x.txt],{type:"application/json"}));l.download=a.split("/").pop();l.click();
+}
+async function enviar(){
+  const tok=$("#tok").value.trim(),res=$("#res"),m=mudados();if(!tok){res.textContent="Cole o token.";return}
+  sessionStorage.setItem("tok",tok);
+  const api=(p,o={})=>fetch("https://api.github.com/repos/"+REPO+p,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}}).then(async r=>{if(!r.ok)throw Error(p+": "+r.status+" "+(await r.text()).slice(0,200));return r.json()});
+  try{
+    res.textContent="Criando branch…";
+    const ref=await api("/git/ref/heads/"+BASE),br="central/"+new Date().toISOString().replace(/\D/g,"").slice(0,14);
+    await api("/git/refs",{method:"POST",body:JSON.stringify({ref:"refs/heads/"+br,sha:ref.object.sha})});
+    for(const x of m){
+      res.textContent="Enviando "+x.a+"…";
+      let sha;try{sha=(await api("/contents/"+x.a+"?ref="+br)).sha}catch(e){}
+      await api("/contents/"+x.a,{method:"PUT",body:JSON.stringify({message:"Central de dados: "+x.a,branch:br,content:btoa(unescape(encodeURIComponent(x.txt))),...(sha?{sha}:{})})});
+    }
+    const desc=$("#desc").value.trim()||"Alterações feitas na central de dados";
+    const pr=await api("/pulls",{method:"POST",body:JSON.stringify({title:"Central de dados: "+desc,head:br,base:BASE,body:"Alterações feitas pela central de dados (central.html).\n\nArquivos:\n"+m.map(x=>"- "+x.a).join("\n")})});
+    localStorage.removeItem("central-rascunho");
+    res.innerHTML=`PR aberto: <a href="${pr.html_url}">${pr.html_url}</a>. Ao juntar, o app passa a receber os dados novos.`;
+  }catch(e){res.innerHTML=`<span class=erro>${esc(e.message)}</span>`}
+}
+
+carregar().then(desenhar).catch(e=>$("#tela").innerHTML=`<p class="erro">Não deu para carregar os dados: ${esc(e.message)}</p>`);
+</script></body></html>
