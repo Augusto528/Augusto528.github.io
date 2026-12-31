@@ -1,6 +1,6 @@
 {
-"atualizado": "30/12/2026",
-"prs": 46,
+"atualizado": "31/12/2026",
+"prs": 47,
 "testes": 166,
 "linhas": "~11,6 mil",
 "banco": [
@@ -1103,6 +1103,25 @@
 "Aviso de Drive parado dispara com 3 dias ou mais sem sincronizar."
 ],
 "x": "Teste CalendarioSiteTest compara o calendario.json do app com as datas embutidas."
+},
+{
+  "v": "v1.4.5-A",
+  "d": "31/12 19:15",
+  "pr": "47",
+  "t": "Notas dos semestres passados",
+  "a": [
+    "Matérias",
+    "Histórico"
+  ],
+  "f": [
+    "Matérias de semestres passados mostram a nota oficial do histórico no card.",
+    "O card de matéria encerrada não mostra mais a barra de faltas.",
+    "Windows: sem mudanças. Instalador: ufes-v1.4.5-D.msi."
+  ],
+  "l": [
+    "Matéria encerrada vinda do histórico (nota final, sem avaliações) usa a nota oficial em vez da média calculada (MotorNotas.doHistorico)."
+  ],
+  "x": "Teste NotaDoHistoricoTest cobre a nota oficial de matéria encerrada."
 }
 ]
 }
